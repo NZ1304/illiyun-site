@@ -1,8 +1,8 @@
-"""Génère le site vitrine d'Illiyun (pages statiques, 3 langues).
+"""Génère le site vitrine d'Illiyun (pages statiques, 5 langues : celles de l'app).
 
     python build.py
 
-Écrit fr/, ar/, en/ (index, privacy, delete-account, donate) et la page
+Écrit fr/, ar/, en/, es/, it/ (index, privacy, delete-account, donate) et la page
 racine index.html (choix de la langue). Rien à installer : Python 3 seul.
 Modifier les textes ci-dessous, relancer, puis commiter les fichiers générés.
 """
@@ -25,6 +25,8 @@ CONTROLLER = {
     "fr": "Noure ZENATI, éditeur de l'application Illiyun (Rabat, Maroc)",
     "en": "Noure ZENATI, publisher of the Illiyun app (Rabat, Morocco)",
     "ar": "Noure ZENATI، ناشر تطبيق عِلِّيُّون (الرباط، المغرب)",
+    "es": "Noure ZENATI, editor de la aplicación Illiyun (Rabat, Marruecos)",
+    "it": "Noure ZENATI, editore dell'app Illiyun (Rabat, Marocco)",
 }
 # Numéro de déclaration CNDP : None tant qu'il n'existe pas.
 CNDP_DECLARATION = None
@@ -32,10 +34,20 @@ UPDATED = {
     "fr": "12 décembre 2026",
     "en": "12 December 2026",
     "ar": "12 ديسمبر 2026",
+    "es": "12 de diciembre de 2026",
+    "it": "12 dicembre 2026",
 }
 
-LANGS = ["fr", "ar", "en"]
-LANG_NAMES = {"fr": "Français", "ar": "العربية", "en": "English"}
+# Mêmes langues que l'app (Nour, 2026-12-12) : arabe, français, anglais,
+# espagnol, italien.
+LANGS = ["fr", "ar", "en", "es", "it"]
+LANG_NAMES = {
+    "fr": "Français",
+    "ar": "العربية",
+    "en": "English",
+    "es": "Español",
+    "it": "Italiano",
+}
 
 # Sourate al-Muṭaffifīn 83:18-19, d'où vient le nom de l'app (texte Hafs du
 # Mushaf, police Uthmanic Hafs ; les numéros sont dessinés dans la rosace).
@@ -106,6 +118,43 @@ T = {
             "وحفظه، برواية حفص أو ورش."
         ),
     },
+}
+
+T["es"] = {
+    "nav_privacy": "Privacidad",
+    "nav_delete": "Eliminar una cuenta",
+    "nav_donate": "Apoyar",
+    "nav_contact": "Contacto",
+    "credits": (
+        "Texto del Corán y fuentes: Complejo del Rey Fahd (KFGQPC), Quran "
+        "Foundation. Tafsires y traducciones: QuranEnc, Quran.com, QUL. "
+        "Diccionarios: al-Mufradāt (OpenITI), Lane's Lexicon. "
+        "Recitaciones: EveryAyah, MP3Quran."
+    ),
+    "verse_ref": "Sura al-Muṭaffifīn, aleyas 18 y 19",
+    "home_title": "Illiyun, el Corán para leer y comprender",
+    "home_desc": (
+        "Aplicación gratuita y sin publicidad para leer, escuchar, comprender "
+        "y memorizar el Corán, en Hafs o en Warsh."
+    ),
+}
+T["it"] = {
+    "nav_privacy": "Privacy",
+    "nav_delete": "Elimina un account",
+    "nav_donate": "Sostieni",
+    "nav_contact": "Contatti",
+    "credits": (
+        "Testo del Corano e caratteri: Complesso di Re Fahd (KFGQPC), Quran "
+        "Foundation. Tafsir e traduzioni: QuranEnc, Quran.com, QUL. "
+        "Dizionari: al-Mufradāt (OpenITI), Lane's Lexicon. "
+        "Recitazioni: EveryAyah, MP3Quran."
+    ),
+    "verse_ref": "Sura al-Muṭaffifīn, versetti 18 e 19",
+    "home_title": "Illiyun, il Corano da leggere e comprendere",
+    "home_desc": (
+        "App gratuita e senza pubblicità per leggere, ascoltare, comprendere "
+        "e memorizzare il Corano, in Hafs o in Warsh."
+    ),
 }
 
 # ── Accueil ──────────────────────────────────────────────────────────────
@@ -266,6 +315,120 @@ explains how.</p>
 """,
     },
 }
+
+HOME["es"] = {
+    "h1": "Illiyun",
+    "lead": (
+        "Leer el Corán página a página, tal como está impreso, y luego "
+        "comprender cada aleya y cada palabra."
+    ),
+    "status": "Pronto en la App Store y Google Play.",
+    "play": "Descargar en Google Play",
+    "appstore": "Descargar en la App Store",
+    "body": f"""
+<h2>Leer</h2>
+<p>El mushaf de Medina en Hafs y el mushaf Warsh con la grafía magrebí, con la
+maquetación exacta de cada página. Toca una palabra para abrir su definición;
+una pulsación larga abre la aleya, su tafsir y su traducción.</p>
+<p>Para descansar la vista: zoom con dos dedos, apariencia clara u oscura,
+varios temas, colores del tajwīd y un modo para daltónicos. Las palabras que
+has memorizado pueden mostrarse en color en la página.</p>
+
+<h2>Escuchar</h2>
+<p>Grandes recitadores en Hafs y en Warsh, entre ellos Omar Al-Qazabri, aleya
+por aleya o de forma continua, con el texto siguiendo la voz palabra por
+palabra. Repetición de un pasaje para aprender, velocidad ajustable,
+temporizador y descarga para escuchar sin conexión.</p>
+
+<h2>Comprender</h2>
+<p>Para cada aleya, tafsires y traducciones en árabe, francés, inglés, español
+e italiano. Cada palabra lleva a su traducción palabra por palabra, a su raíz
+y al Léxico Illiyun, con las demás palabras de la misma raíz.</p>
+
+<h2>Memorizar</h2>
+<p>Marca cada palabra como sabida o difícil, oculta el texto para ponerte a
+prueba, recita de memoria y sigue tu progreso sura por sura. Tus dificultades
+se reúnen en un solo lugar para volver a ellas.</p>
+
+<h2>El cielo y la recitación mundial</h2>
+<p>La pantalla de inicio se abre sobre un cielo animado que sigue los horarios
+de oración de tu ciudad, con la próxima oración siempre a la vista. En
+pantalla completa, únete a la recitación mundial: la misma aleya, en el mismo
+momento, para todos los lectores de Illiyun, con botones de tasbīḥ para tu
+dhikr.</p>
+
+<h2>Buscar y no perder el hilo</h2>
+<p>Busca un pasaje, una aleya o una palabra, incluso escrita sin vocales.
+Retoma la lectura donde la dejaste, marcadores de colores, notas personales en
+las aleyas, palabra del día y comparte una aleya como imagen. No hace falta
+ninguna cuenta.</p>
+
+{STAR}
+
+<h2>Gratis y sin publicidad</h2>
+<p>Illiyun no tiene publicidad, ni funciones de pago, ni medición de audiencia.
+Si quieres contribuir a sus gastos, la página <a href="donate.html">Apoyar</a>
+explica cómo.</p>
+""",
+}
+HOME["it"] = {
+    "h1": "Illiyun",
+    "lead": (
+        "Leggere il Corano pagina per pagina, così com'è stampato, e poi "
+        "comprendere ogni versetto e ogni parola."
+    ),
+    "status": "Presto su App Store e Google Play.",
+    "play": "Scarica su Google Play",
+    "appstore": "Scarica su App Store",
+    "body": f"""
+<h2>Leggere</h2>
+<p>Il mushaf di Medina in Hafs e il mushaf Warsh in grafia magrebina, con
+l'impaginazione esatta di ogni pagina. Tocca una parola per aprirne la
+definizione; una pressione prolungata apre il versetto, il suo tafsir e la
+sua traduzione.</p>
+<p>Per il riposo degli occhi: zoom con due dita, aspetto chiaro o scuro, vari
+temi, colori del tajwīd e una modalità per daltonici. Le parole che hai
+memorizzato possono essere mostrate a colori sulla pagina.</p>
+
+<h2>Ascoltare</h2>
+<p>Grandi recitatori in Hafs e in Warsh, tra cui Omar Al-Qazabri, versetto per
+versetto o di seguito, con il testo che segue la voce parola per parola.
+Ripetizione di un passo per impararlo, velocità regolabile, timer di
+spegnimento e download per ascoltare offline.</p>
+
+<h2>Comprendere</h2>
+<p>Per ogni versetto, tafsir e traduzioni in arabo, francese, inglese,
+spagnolo e italiano. Ogni parola porta alla sua traduzione parola per parola,
+alla sua radice e al Lessico Illiyun, con le altre parole della stessa
+radice.</p>
+
+<h2>Memorizzare</h2>
+<p>Segna ogni parola come saputa o difficile, nascondi il testo per metterti
+alla prova, recita a memoria e segui i tuoi progressi sura per sura. Le tue
+difficoltà sono raccolte in un unico posto per tornarci.</p>
+
+<h2>Il cielo e la recitazione mondiale</h2>
+<p>La schermata iniziale si apre su un cielo animato che segue gli orari di
+preghiera della tua città, con la prossima preghiera sempre in vista. A
+schermo intero, unisciti alla recitazione mondiale: lo stesso versetto, nello
+stesso momento, per tutti i lettori di Illiyun, con pulsanti di tasbīḥ per il
+tuo dhikr.</p>
+
+<h2>Cercare e non perdere il filo</h2>
+<p>Cerca un passo, un versetto o una parola, anche scritta senza vocali.
+Riprendi la lettura dove l'avevi lasciata, segnalibri colorati, note personali
+sui versetti, parola del giorno e condividi un versetto come immagine. Nessun
+account necessario.</p>
+
+{STAR}
+
+<h2>Gratuito, senza pubblicità</h2>
+<p>Illiyun non ha pubblicità, né funzioni a pagamento, né misurazione del
+pubblico. Se desideri contribuire alle sue spese, la pagina
+<a href="donate.html">Sostieni</a> spiega come.</p>
+""",
+}
+
 
 # ── Confidentialité ──────────────────────────────────────────────────────
 def privacy(lang: str) -> tuple[str, str]:
@@ -512,6 +675,242 @@ date.</p>
         if cndp
         else ""
     )
+    if lang == "es":
+        cndp_line = (
+            f"<p>Declaración ante la CNDP (Marruecos): {cndp}.</p>" if cndp else ""
+        )
+        return "Política de privacidad", f"""
+<h1 class="page-title">Política de privacidad</h1>
+<p class="updated">Actualización: {UPDATED['es']}</p>
+
+<h2>En resumen</h2>
+<p>Illiyun funciona sin cuenta. Sin cuenta, tus ajustes, tus marcadores y tus
+últimas páginas se quedan en tu teléfono. No hay publicidad, ni medición de
+audiencia, ni venta de datos. En la versión actual de la app, las cuentas aún
+no están abiertas y no se envía ninguna estadística de uso.</p>
+
+<h2>Sin cuenta</h2>
+<ul>
+<li><strong>En tu teléfono:</strong> ajustes, marcadores, notas, última página
+leída, seguimiento de la memorización (aleyas marcadas, fechas de repaso).
+Estos datos no salen del dispositivo y desaparecen al desinstalar la app.</li>
+<li><strong>Descargas:</strong> la app descarga archivos (páginas del mushaf
+Warsh, tafsires, diccionario, fuentes del mushaf, recitaciones) desde GitHub,
+Quran Foundation y EveryAyah. Como con cualquier página web, estos servicios ven
+la dirección IP de tu teléfono. No se envía ningún identificador.</li>
+<li><strong>Búsqueda:</strong> la búsqueda en el Corán se hace en el teléfono;
+el texto buscado no se envía a ninguna parte.</li>
+<li><strong>Lectores en este momento:</strong> para mostrar cuántas personas
+leen Illiyun, y cuántas están en la misma página, la app envía cada minuto,
+mientras está abierta, un identificador aleatorio generado en cada inicio (sin
+relación contigo ni con una cuenta), la riwaya y la página leída. Estos datos
+se alojan en Supabase (Unión Europea) y se borran unos minutos después de
+cerrar la app; no se guarda ningún historial. Este envío forma parte del
+funcionamiento de la app; el número mostrado puede ocultarse en las opciones
+del cielo y de Leer.</li>
+<li><strong>Estadísticas anónimas</strong> (aún no activas en la versión actual
+de la app): para saber cómo se usa la app y mejorarla, envía como máximo una
+vez por hora unos contadores: páginas leídas, tiempo de lectura y de escucha,
+suras y recitadores, búsquedas (su número, nunca el texto buscado), funciones
+usadas, errores y, una vez al día, el tema, la apariencia, el idioma, la
+versión de la app y el sistema (iOS o Android). Con ellos va un identificador
+de dispositivo aleatorio, sin relación contigo ni con una cuenta, que solo
+sirve para contar los dispositivos activos y los que vuelven. Nada sobre tus
+marcadores, tus palabras memorizadas o tu cuenta. Alojado en Supabase (Unión
+Europea); los días de actividad del identificador se borran a los 60 días y el
+identificador a los 120 días sin uso; solo se guardan totales diarios. Puedes
+desactivarlo: Ajustes → Acerca de → «Estadísticas anónimas».</li>
+<li><strong>Protección contra abusos:</strong> para impedir que un programa
+envíe en bucle «lectores» o estadísticas falsos, el servidor cuenta los envíos
+por dirección IP. La dirección nunca se guarda: solo se conserva una huella
+cifrada e irreversible (con una clave secreta), durante 2 horas como máximo, y
+luego se borra.</li>
+<li><strong>Informes de fallos:</strong> si la app falla o encuentra un error,
+se envía un informe anónimo a Sentry (alojado en la Unión Europea, Fráncfort):
+el error, el modelo y la versión del teléfono, la versión de la app, la riwaya
+y el idioma elegidos. No contiene cuenta, correo, texto escrito ni captura de
+pantalla. Se guarda 90 días como máximo. Puedes desactivarlo: Ajustes → Acerca
+de → «Enviar informes de fallos».</li>
+<li><strong>Recitar de memoria</strong> (pestaña Memorizar, si la función está
+disponible): la voz la procesa el servicio de reconocimiento de voz de tu
+teléfono (Google en Android). Illiyun no graba el audio.</li>
+<li><strong>Ciudad del cielo y horarios de oración:</strong> el cielo de la
+pantalla de inicio sigue el sol de tu ciudad, y los horarios de oración se
+calculan para ella, en el teléfono. Por defecto se deduce de la zona horaria
+del teléfono, sin pedir nada. También puedes elegir tu ciudad en una lista o
+pulsar «Localizarme»: entonces se lee una vez la posición aproximada del
+teléfono para encontrar la ciudad más cercana. Solo se guarda la ciudad, en el
+teléfono; la posición no se envía a ninguna parte.</li>
+</ul>
+
+<h2>Con una cuenta (opcional)</h2>
+<p>Las cuentas aún no están abiertas en la versión actual de la app; lo
+siguiente se aplicará cuando lo estén.</p>
+<p>La cuenta sirve para recuperar tus ajustes y tus marcadores en otro
+teléfono. Conserva:</p>
+<ul>
+<li>tu dirección de correo, que sirve para conectarte con un código de un solo
+uso (sin contraseña);</li>
+<li>el nombre que elegiste para el saludo de la pantalla de inicio, si
+escribiste uno (opcional);</li>
+<li>tus ajustes, tus marcadores, tus últimas páginas leídas, tu seguimiento de
+la memorización (estado de las aleyas, fechas de repaso de las páginas) y tus
+notas personales sobre las aleyas, con su fecha de modificación.</li>
+</ul>
+<p>Palabras difíciles: cada noche se suman las marcas de memorización de las
+cuentas (palabras marcadas como sabidas o difíciles) para detectar las
+palabras que a muchos les cuesta retener. Solo se guarda el resultado: para
+cada palabra, el número de cuentas y la proporción de marcas «difícil». Una
+palabra solo aparece si al menos 10 cuentas la han marcado; es imposible
+encontrar en él las marcas de una persona. Este resultado podrá mostrarse a
+todos los usuarios de la app. Las marcas de los teléfonos sin cuenta nunca se
+envían.</p>
+<p>Estos datos se alojan en Supabase, en la Unión Europea (Fráncfort,
+Alemania). Los códigos de conexión los envía un servicio de envío de correos.
+Antes de enviar el código se muestra una verificación antirrobots de
+Cloudflare (Turnstile): ve la dirección IP e información técnica del teléfono
+durante la verificación, sin cookies publicitarias ni seguimiento. Los datos se
+conservan mientras existe la cuenta y se borran al eliminarla.</p>
+
+<h2>Tus derechos</h2>
+<p>Puedes acceder a tus datos, corregirlos o pedir que se borren (ley marroquí
+09-08 y normas equivalentes). Para eliminar tu cuenta, consulta
+<a href="delete-account.html">Eliminar una cuenta</a>. Para cualquier otra
+solicitud: {mail}.</p>
+
+<h2>Responsable</h2>
+<p>El responsable del tratamiento es {CONTROLLER['es']}. Contacto: {mail}.</p>
+{cndp_line}
+
+<h2>Este sitio</h2>
+<p>Este sitio no instala cookies ni mide su audiencia. Está alojado en GitHub
+Pages, que recibe la dirección IP de los visitantes para servir las
+páginas.</p>
+
+<h2>Cambios</h2>
+<p>Cualquier cambio de esta política se publicará en esta página, con su
+fecha.</p>
+"""
+    if lang == "it":
+        cndp_line = (
+            f"<p>Dichiarazione alla CNDP (Marocco): {cndp}.</p>" if cndp else ""
+        )
+        return "Informativa sulla privacy", f"""
+<h1 class="page-title">Informativa sulla privacy</h1>
+<p class="updated">Aggiornamento: {UPDATED['it']}</p>
+
+<h2>In breve</h2>
+<p>Illiyun funziona senza account. Senza account, le tue impostazioni, i tuoi
+segnalibri e le tue ultime pagine restano sul telefono. Non c'è pubblicità, né
+misurazione del pubblico, né vendita di dati. Nella versione attuale dell'app
+gli account non sono ancora aperti e non viene inviata alcuna statistica
+d'uso.</p>
+
+<h2>Senza account</h2>
+<ul>
+<li><strong>Sul tuo telefono:</strong> impostazioni, segnalibri, note, ultima
+pagina letta, monitoraggio della memorizzazione (versetti segnati, date di
+ripasso). Questi dati non lasciano il dispositivo e scompaiono quando
+disinstalli l'app.</li>
+<li><strong>Download:</strong> l'app scarica file (pagine del mushaf Warsh,
+tafsir, dizionario, caratteri del mushaf, recitazioni) da GitHub, Quran
+Foundation ed EveryAyah. Come per qualsiasi pagina web, questi servizi vedono
+l'indirizzo IP del tuo telefono. Non viene inviato alcun identificativo.</li>
+<li><strong>Ricerca:</strong> la ricerca nel Corano avviene sul telefono; il
+testo cercato non viene inviato da nessuna parte.</li>
+<li><strong>Lettori in questo momento:</strong> per mostrare quante persone
+leggono Illiyun, e quante sono sulla stessa pagina, l'app invia ogni minuto,
+finché è aperta, un identificativo casuale generato a ogni avvio (senza legame
+con te né con un account), la riwaya e la pagina letta. Questi dati sono
+ospitati da Supabase (Unione Europea) e cancellati pochi minuti dopo la
+chiusura dell'app; non viene conservata alcuna cronologia. Questo invio fa
+parte del funzionamento dell'app; il numero mostrato può essere nascosto nelle
+opzioni del cielo e di Leggi.</li>
+<li><strong>Statistiche anonime</strong> (non ancora attive nella versione
+attuale dell'app): per sapere come viene usata l'app e migliorarla, invia al
+massimo una volta all'ora dei contatori: pagine lette, tempo di lettura e di
+ascolto, sure e recitatori, ricerche (il loro numero, mai il testo cercato),
+funzioni usate, errori e, una volta al giorno, il tema, l'aspetto, la lingua,
+la versione dell'app e il sistema (iOS o Android). Insieme a essi parte un
+identificativo del dispositivo casuale, senza legame con te né con un account,
+che serve solo a contare i dispositivi attivi e quelli che tornano. Nulla sui
+tuoi segnalibri, sulle parole memorizzate o sul tuo account. Ospitato da
+Supabase (Unione Europea); i giorni di attività dell'identificativo sono
+cancellati dopo 60 giorni, l'identificativo dopo 120 giorni di inattività;
+vengono conservati solo totali giornalieri. Puoi disattivarlo: Impostazioni →
+Informazioni → «Statistiche anonime».</li>
+<li><strong>Protezione dagli abusi:</strong> per impedire a un programma di
+inviare a ripetizione falsi «lettori» o false statistiche, il server conta gli
+invii per indirizzo IP. L'indirizzo non viene mai registrato: si conserva solo
+un'impronta cifrata e non reversibile (con una chiave segreta), per al massimo
+2 ore, poi viene cancellata.</li>
+<li><strong>Segnalazioni di arresto anomalo:</strong> se l'app si blocca o
+incontra un errore, viene inviata una segnalazione anonima a Sentry (ospitato
+nell'Unione Europea, Francoforte): l'errore, il modello e la versione del
+telefono, la versione dell'app, la riwaya e la lingua scelte. Non contiene
+account, e-mail, testo digitato né screenshot. Conservata al massimo 90 giorni.
+Puoi disattivarla: Impostazioni → Informazioni → «Invia segnalazioni di
+arresto anomalo».</li>
+<li><strong>Recita a memoria</strong> (scheda Memorizza, se la funzione è
+disponibile): la voce è elaborata dal servizio di riconoscimento vocale del
+telefono (Google su Android). Illiyun non registra l'audio.</li>
+<li><strong>Città del cielo e orari di preghiera:</strong> il cielo della
+schermata iniziale segue il sole della tua città, e gli orari di preghiera sono
+calcolati per essa, sul telefono. Per impostazione predefinita è dedotta dal
+fuso orario del telefono, senza chiedere nulla. Puoi anche scegliere la tua
+città da un elenco o toccare «Trova la mia posizione»: la posizione
+approssimativa del telefono viene letta una volta per trovare la città più
+vicina. Si conserva solo la città, sul telefono; la posizione non viene inviata
+da nessuna parte.</li>
+</ul>
+
+<h2>Con un account (facoltativo)</h2>
+<p>Gli account non sono ancora aperti nella versione attuale dell'app; quanto
+segue si applicherà alla loro apertura.</p>
+<p>L'account serve a ritrovare le tue impostazioni e i tuoi segnalibri su un
+altro telefono. Conserva:</p>
+<ul>
+<li>il tuo indirizzo e-mail, che serve ad accedere con un codice monouso
+(senza password);</li>
+<li>il nome che hai scelto per il saluto della schermata iniziale, se ne hai
+inserito uno (facoltativo);</li>
+<li>le tue impostazioni, i segnalibri, le ultime pagine lette, il monitoraggio
+della memorizzazione (stato dei versetti, date di ripasso delle pagine) e le
+tue note personali sui versetti, con la data di modifica.</li>
+</ul>
+<p>Parole difficili: ogni notte i segni di memorizzazione degli account (parole
+segnate come sapute o difficili) vengono sommati per individuare le parole che
+molti faticano a ricordare. Si conserva solo il risultato: per ogni parola, il
+numero di account e la quota di segni «difficile». Una parola compare solo se
+almeno 10 account l'hanno segnata; è impossibile ritrovarvi i segni di una
+persona. Questo risultato potrà essere mostrato a tutti gli utenti dell'app. I
+segni dei telefoni senza account non vengono mai inviati.</p>
+<p>Questi dati sono ospitati da Supabase nell'Unione Europea (Francoforte,
+Germania). I codici di accesso sono inviati da un servizio di invio e-mail.
+Prima dell'invio del codice compare una verifica anti-robot di Cloudflare
+(Turnstile): vede l'indirizzo IP e informazioni tecniche del telefono durante
+la verifica, senza cookie pubblicitari né tracciamento. I dati sono conservati
+finché l'account esiste e cancellati alla sua eliminazione.</p>
+
+<h2>I tuoi diritti</h2>
+<p>Puoi accedere ai tuoi dati, correggerli o chiederne la cancellazione (legge
+marocchina 09-08 e norme equivalenti). Per eliminare il tuo account, vedi
+<a href="delete-account.html">Elimina un account</a>. Per qualsiasi altra
+richiesta: {mail}.</p>
+
+<h2>Titolare</h2>
+<p>Il titolare del trattamento è {CONTROLLER['it']}. Contatto: {mail}.</p>
+{cndp_line}
+
+<h2>Questo sito</h2>
+<p>Questo sito non installa cookie e non misura il suo pubblico. È ospitato da
+GitHub Pages, che riceve l'indirizzo IP dei visitatori per servire le
+pagine.</p>
+
+<h2>Modifiche</h2>
+<p>Qualsiasi modifica di questa informativa sarà pubblicata su questa pagina,
+con la sua data.</p>
+"""
     return "سياسة الخصوصية", f"""
 <h1 class="page-title">سياسة الخصوصية</h1>
 <p class="updated">آخر تحديث: {UPDATED['ar']}</p>
@@ -681,6 +1080,76 @@ receive a confirmation by email.</p>
 <p class="note">Settings and bookmarks saved on the phone stay on the device,
 even without an account. They are removed when you uninstall the app.</p>
 """
+    if lang == "es":
+        subject = "Eliminación de cuenta Illiyun"
+        mail = f'<a href="mailto:{e}?subject={subject.replace(" ", "%20")}">{e}</a>'
+        return "Eliminar una cuenta", f"""
+<h1 class="page-title">Eliminar tu cuenta de Illiyun</h1>
+<p class="updated">Actualización: {UPDATED['es']}</p>
+
+<p>La cuenta de Illiyun es opcional. Eliminarla borra definitivamente de
+nuestros servidores: tu dirección de correo, tu nombre (si lo escribiste), tus
+ajustes sincronizados, tus marcadores, tus últimas páginas leídas, tu
+seguimiento de la memorización y tus notas. No se conserva nada.</p>
+
+<h2>Desde la aplicación</h2>
+<ol>
+<li>Abre <span class="path">Ajustes</span>.</li>
+<li>En la sección <span class="path">Cuenta</span>, toca
+<span class="path">Eliminar mi cuenta</span>.</li>
+<li>Para confirmar, escribe la dirección de correo de tu cuenta y toca
+<span class="path">Eliminar</span>.</li>
+<li>La eliminación se programa para dentro de <strong>30 días</strong>: hasta
+entonces no se borra nada y puedes cancelarla volviendo a conectarte
+(<span class="path">Cancelar la eliminación</span>). Después, todo se borra
+definitivamente.</li>
+</ol>
+
+<h2>Sin la aplicación</h2>
+<p>Escribe a {mail} desde la dirección de correo de tu cuenta, con el asunto
+«{subject}». Tu cuenta y sus datos se eliminan en un plazo de 30 días y
+recibes una confirmación por correo.</p>
+
+<h2>En tu teléfono</h2>
+<p class="note">Los ajustes y marcadores guardados en el teléfono se quedan en
+el dispositivo, incluso sin cuenta. Desaparecen al desinstalar la
+aplicación.</p>
+"""
+    if lang == "it":
+        subject = "Eliminazione account Illiyun"
+        mail = f'<a href="mailto:{e}?subject={subject.replace(" ", "%20")}">{e}</a>'
+        return "Elimina un account", f"""
+<h1 class="page-title">Elimina il tuo account Illiyun</h1>
+<p class="updated">Aggiornamento: {UPDATED['it']}</p>
+
+<p>L'account Illiyun è facoltativo. Eliminarlo cancella definitivamente dai
+nostri server: il tuo indirizzo e-mail, il tuo nome (se inserito), le
+impostazioni sincronizzate, i segnalibri, le ultime pagine lette, il
+monitoraggio della memorizzazione e le note. Non viene conservato nulla.</p>
+
+<h2>Dall'app</h2>
+<ol>
+<li>Apri <span class="path">Impostazioni</span>.</li>
+<li>Nella sezione <span class="path">Account</span>, tocca
+<span class="path">Elimina il mio account</span>.</li>
+<li>Per confermare, digita l'indirizzo e-mail del tuo account, poi tocca
+<span class="path">Elimina</span>.</li>
+<li>L'eliminazione è programmata tra <strong>30 giorni</strong>: fino ad
+allora non viene cancellato nulla e puoi annullarla accedendo di nuovo
+(<span class="path">Annulla l'eliminazione</span>). Dopo, tutto viene
+cancellato definitivamente.</li>
+</ol>
+
+<h2>Senza l'app</h2>
+<p>Scrivi a {mail} dall'indirizzo e-mail del tuo account, con oggetto
+«{subject}». Il tuo account e i suoi dati vengono eliminati entro 30 giorni e
+ricevi una conferma via e-mail.</p>
+
+<h2>Sul tuo telefono</h2>
+<p class="note">Le impostazioni e i segnalibri salvati sul telefono restano
+sul dispositivo, anche senza account. Scompaiono quando disinstalli
+l'app.</p>
+"""
     subject = "حذف حساب عليون"
     mail = f'<a href="mailto:{e}?subject={subject.replace(" ", "%20")}">{e}</a>'
     return "حذف حساب", f"""
@@ -737,6 +1206,30 @@ store publication, work on new features.</p>
 help, write to {mail}.</p>
 <p class="note">Telling others about the app, or reporting a mistake in the
 text, is valuable help too.</p>
+"""
+    if lang == "es":
+        return "Apoyar", f"""
+<h1 class="page-title">Apoyar Illiyun</h1>
+<p>Illiyun es gratuito, sin publicidad y sin funciones de pago, y seguirá
+siéndolo. Las donaciones sirven para mantenerlo y mejorarlo: servidores, envío
+de los correos de conexión, publicación en las tiendas de aplicaciones,
+trabajo en nuevas funciones.</p>
+<p>Las donaciones en línea se abrirán pronto en esta página. Mientras tanto,
+para ofrecer tu ayuda, escribe a {mail}.</p>
+<p class="note">Dar a conocer la aplicación a tu alrededor, o señalar un error
+en el texto, también es una ayuda valiosa.</p>
+"""
+    if lang == "it":
+        return "Sostieni", f"""
+<h1 class="page-title">Sostieni Illiyun</h1>
+<p>Illiyun è gratuito, senza pubblicità e senza funzioni a pagamento, e lo
+resterà. Le donazioni servono a farlo funzionare e a migliorarlo: server,
+invio delle e-mail di accesso, pubblicazione negli store, lavoro su nuove
+funzioni.</p>
+<p>Le donazioni online apriranno presto su questa pagina. Nel frattempo, per
+offrire il tuo aiuto, scrivi a {mail}.</p>
+<p class="note">Far conoscere l'app intorno a te, o segnalare un errore nel
+testo, è anche un aiuto prezioso.</p>
 """
     return "ادعم التطبيق", f"""
 <h1 class="page-title">ادعم عِلِّيُّون</h1>
@@ -855,10 +1348,11 @@ def root_index() -> str:
 <title>Illiyun — عِلِّيُّون</title>
 <meta http-equiv="refresh" content="2; url=fr/">
 <script>
-// Langue du navigateur : arabe, anglais, sinon français.
+// Langue du navigateur : une des langues du site, sinon français.
 (function () {{
   var l = (navigator.language || "fr").slice(0, 2);
-  location.replace(l === "ar" ? "ar/" : l === "en" ? "en/" : "fr/");
+  var ok = {LANGS!r};
+  location.replace((ok.indexOf(l) >= 0 ? l : "fr") + "/");
 }})();
 </script>
 <link rel="stylesheet" href="assets/style.css">

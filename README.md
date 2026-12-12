@@ -1,17 +1,17 @@
 # Illiyun — site vitrine
 
-Site statique de l'application Illiyun (عِلِّيُّون), en trois langues (fr / ar / en),
+Site statique de l'application Illiyun (عِلِّيُّون), dans les mêmes langues que l'app (fr / ar / en / es / it),
 publié avec GitHub Pages. Aucun outil de build : Python 3 suffit.
 
 ## Pages
 
 | Page | Rôle |
 |---|---|
-| `fr/`, `ar/`, `en/` | Présentation de l'app |
+| `fr/`, `ar/`, `en/`, `es/`, `it/` | Présentation de l'app |
 | `*/privacy.html` | Politique de confidentialité (Play Store, loi 09-08) |
 | `*/delete-account.html` | Demande de suppression de compte (exigée par Google Play pour les apps avec compte) |
 | `*/donate.html` | Soutenir l'app (dons en ligne : à ouvrir) |
-| `index.html` | Redirige vers la langue du navigateur (ar, en, sinon fr) |
+| `index.html` | Redirige vers la langue du navigateur (une des cinq, sinon fr) |
 
 ## Modifier
 
@@ -61,7 +61,7 @@ Mise en place (une fois) :
    rattacher à un dépôt.
 
 Adresses publiques : `https://illiyun.app/` ; confidentialité
-`https://illiyun.app/fr/privacy.html` (`en/`, `ar/`) ; suppression de compte
+`https://illiyun.app/fr/privacy.html` (`en/`, `ar/`, `es/`, `it/`) ; suppression de compte
 `https://illiyun.app/fr/delete-account.html` (à donner à Google Play).
 
 Plus tard : le même domaine comme adresse d'envoi des codes de connexion
