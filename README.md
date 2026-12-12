@@ -28,7 +28,7 @@ Les pages HTML générées sont commitées (GitHub Pages les sert telles quelles
 
 - `CONTROLLER` : responsable du traitement (nom, ville), pour la politique de confidentialité.
 - `CNDP_DECLARATION` : numéro de déclaration CNDP, une fois obtenu (sinon la ligne n'apparaît pas).
-- `PLAY_URL` : lien Google Play, une fois l'app publiée (remplace « Bientôt sur Google Play »).
+- `APP_STORE_URL`, `PLAY_URL` : liens App Store et Google Play, une fois l'app publiée (remplacent « Bientôt sur l'App Store et Google Play »).
 - `CONTACT_EMAIL` : adresse de contact, `contact@illiyun.app` depuis le 25 octobre 2026.
 - Page Soutenir : lien de don, une fois le moyen de paiement choisi. Attention : Google Play n'accepte les liens de don dans l'app que pour des organismes exonérés d'impôts ; sur le site, pas de restriction.
 
@@ -70,4 +70,4 @@ Plus tard : le même domaine comme adresse d'envoi des codes de connexion
 ## Polices et crédits
 
 Polices hébergées sur le site (aucune requête vers un tiers) : Uthmanic Hafs (Complexe du Roi Fahd),
-Noto Naskh Arabic (OFL 1.1), Source Serif 4 (OFL 1.1). L'icône est provisoire, en attendant le logo.
+Noto Naskh Arabic (OFL 1.1), Source Serif 4 (OFL 1.1). Logo (12 décembre 2026) : celui de l'app — calligraphie dorée dans son cercle (écran d'ouverture) en haut de l'accueil, icône émeraude et or pour le favicon et l'icône iPhone ; tirés de `qurapp/assets/images` (`splash-logo.png`, `icon.png`).

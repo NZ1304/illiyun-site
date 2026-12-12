@@ -334,5 +334,6 @@ footer .credits {
   width: 132px;
   height: 132px;
   margin: 0 auto 0.5rem;
-  filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.35));
+  /* Logo de l'app (calligraphie dorée dans son cercle, 2026-12-12) */
+  filter: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.22));
 }
