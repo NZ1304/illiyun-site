@@ -31,11 +31,11 @@ CONTROLLER = {
 # Numéro de déclaration CNDP : None tant qu'il n'existe pas.
 CNDP_DECLARATION = None
 UPDATED = {
-    "fr": "12 décembre 2026",
-    "en": "12 December 2026",
-    "ar": "12 ديسمبر 2026",
-    "es": "12 de diciembre de 2026",
-    "it": "12 dicembre 2026",
+    "fr": "20 décembre 2026",
+    "en": "20 December 2026",
+    "ar": "20 ديسمبر 2026",
+    "es": "20 de diciembre de 2026",
+    "it": "20 dicembre 2026",
 }
 
 # Mêmes langues que l'app (Nour, 2026-12-12) : arabe, français, anglais,
@@ -437,7 +437,7 @@ def privacy(lang: str) -> tuple[str, str]:
     cndp = CNDP_DECLARATION
     if lang == "fr":
         cndp_line = (
-            f"<p>Déclaration auprès de la CNDP : {cndp}.</p>" if cndp else ""
+            f"<p>Autorisation de la CNDP n° {cndp}.</p>" if cndp else "<p>Ce traitement a fait l'objet d'une demande d'autorisation auprès de la CNDP (Commission nationale de contrôle de la protection des données à caractère personnel), en cours d'instruction.</p>"
         )
         return "Politique de confidentialité", f"""
 <h1 class="page-title">Politique de confidentialité</h1>
@@ -492,7 +492,7 @@ secrète) est gardée, au plus 2 heures, puis effacée.</li>
 erreur, un rapport anonyme est envoyé à Sentry (hébergé dans l'Union
 européenne, Francfort) : l'erreur, le modèle et la version du téléphone, la
 version de l'app, la riwaya et la langue choisies. Il ne contient ni compte, ni
-e-mail, ni texte saisi, ni capture d'écran. Gardé 90 jours au plus. Vous pouvez
+e-mail, ni texte saisi, ni capture d'écran. Gardé 30 jours. Vous pouvez
 le désactiver : Réglages → À propos → « Envoyer les rapports de plantage ».</li>
 <li><strong>Récitation de mémoire</strong> (onglet Mémoriser, si la fonction est
 disponible) : la voix est traitée par le service de reconnaissance vocale de votre téléphone
@@ -536,6 +536,19 @@ du téléphone le temps de la vérification, sans cookie publicitaire ni
 suivi. Elles sont gardées tant que le compte existe et effacées à sa
 suppression.</p>
 
+<h2>Consentement et transferts à l'étranger</h2>
+<p>Les notes et la progression de mémorisation touchent à la pratique
+religieuse : ce sont des données sensibles au sens de la loi 09-08. Elles ne
+sont envoyées qu'avec un compte, et la création du compte demande de cocher
+une case de consentement exprès, sous une mention d'information. Les données
+des comptes sont hébergées dans l'Union européenne (Supabase, Francfort ; codes
+de connexion envoyés par Resend depuis Dublin ; plantages chez Sentry,
+Francfort). Ces prestataires sont établis aux États-Unis ou à Singapour et
+peuvent traiter des données hors de l'Union européenne, dans le cadre de
+contrats de sous-traitance qui reprennent les clauses contractuelles types de
+la Commission européenne. Un compte supprimé est effacé 30 jours après la
+demande (délai pendant lequel la suppression peut être annulée).</p>
+
 <h2>Vos droits</h2>
 <p>Vous pouvez accéder à vos données, les corriger ou les faire supprimer
 (loi marocaine 09-08 et règles équivalentes). Pour supprimer votre compte, voir
@@ -557,7 +570,7 @@ date.</p>
 """
     if lang == "en":
         cndp_line = (
-            f"<p>Declaration to the CNDP (Morocco): {cndp}.</p>" if cndp else ""
+            f"<p>CNDP (Morocco) authorization no. {cndp}.</p>" if cndp else "<p>This processing has been submitted to the CNDP (Morocco's data protection authority) for authorization; the request is under review.</p>"
         )
         return "Privacy policy", f"""
 <h1 class="page-title">Privacy policy</h1>
@@ -609,7 +622,7 @@ erased.</li>
 anonymous report is sent to Sentry (hosted in the European Union, Frankfurt):
 the error, the phone model and system version, the app version, and the chosen
 riwaya and language. It contains no account, email, typed text or screenshot.
-Kept for 90 days at most. You can turn it off: Settings → About → “Send crash
+Kept for 30 days. You can turn it off: Settings → About → “Send crash
 reports”.</li>
 <li><strong>Recite from memory</strong> (Memorize tab, where available): your
 voice is
@@ -651,6 +664,18 @@ and technical information about the phone during the check, with no
 advertising cookie or tracking. The data is kept while the
 account exists and erased when it is deleted.</p>
 
+<h2>Consent and transfers abroad</h2>
+<p>Notes and memorization progress relate to religious practice: they are
+sensitive data under Moroccan law 09-08. They are only sent with an account,
+and creating an account requires ticking an express consent box, shown under a
+privacy notice. Account data is hosted in the European Union (Supabase,
+Frankfurt; sign-in codes sent by Resend from Dublin; crash reports at Sentry,
+Frankfurt). These providers are established in the United States or Singapore
+and may process data outside the European Union, under processing agreements
+that include the European Commission's standard contractual clauses. A deleted
+account is erased 30 days after the request (the deletion can be cancelled
+during that time).</p>
+
 <h2>Your rights</h2>
 <p>You can access, correct or erase your data (Moroccan law 09-08 and
 equivalent rules). To delete your account, see
@@ -673,11 +698,11 @@ date.</p>
         f"<p>رقم التصريح لدى اللجنة الوطنية لمراقبة حماية المعطيات ذات الطابع "
         f"الشخصي: {cndp}.</p>"
         if cndp
-        else ""
+        else "<p>قُدّم طلب ترخيص هذه المعالجة إلى اللجنة الوطنية لمراقبة حماية المعطيات ذات الطابع الشخصي، وهو قيد الدراسة.</p>"
     )
     if lang == "es":
         cndp_line = (
-            f"<p>Declaración ante la CNDP (Marruecos): {cndp}.</p>" if cndp else ""
+            f"<p>Autorización de la CNDP (Marruecos) n.º {cndp}.</p>" if cndp else "<p>Este tratamiento se ha presentado a la CNDP (autoridad marroquí de protección de datos) para su autorización; la solicitud está en estudio.</p>"
         )
         return "Política de privacidad", f"""
 <h1 class="page-title">Política de privacidad</h1>
@@ -729,7 +754,7 @@ luego se borra.</li>
 se envía un informe anónimo a Sentry (alojado en la Unión Europea, Fráncfort):
 el error, el modelo y la versión del teléfono, la versión de la app, la riwaya
 y el idioma elegidos. No contiene cuenta, correo, texto escrito ni captura de
-pantalla. Se guarda 90 días como máximo. Puedes desactivarlo: Ajustes → Acerca
+pantalla. Se guarda 30 días. Puedes desactivarlo: Ajustes → Acerca
 de → «Enviar informes de fallos».</li>
 <li><strong>Recitar de memoria</strong> (pestaña Memorizar, si la función está
 disponible): la voz la procesa el servicio de reconocimiento de voz de tu
@@ -772,6 +797,18 @@ Cloudflare (Turnstile): ve la dirección IP e información técnica del teléfon
 durante la verificación, sin cookies publicitarias ni seguimiento. Los datos se
 conservan mientras existe la cuenta y se borran al eliminarla.</p>
 
+<h2>Consentimiento y transferencias al extranjero</h2>
+<p>Las notas y el progreso de memorización tienen que ver con la práctica
+religiosa: son datos sensibles según la ley marroquí 09-08. Solo se envían con
+una cuenta, y crear la cuenta exige marcar una casilla de consentimiento
+expreso, bajo un aviso de información. Los datos de las cuentas se alojan en
+la Unión Europea (Supabase, Fráncfort; códigos de conexión enviados por Resend
+desde Dublín; errores en Sentry, Fráncfort). Estos proveedores están
+establecidos en Estados Unidos o Singapur y pueden tratar datos fuera de la
+Unión Europea, con contratos de encargo que incluyen las cláusulas
+contractuales tipo de la Comisión Europea. Una cuenta eliminada se borra 30
+días después de la solicitud (plazo durante el que se puede cancelar).</p>
+
 <h2>Tus derechos</h2>
 <p>Puedes acceder a tus datos, corregirlos o pedir que se borren (ley marroquí
 09-08 y normas equivalentes). Para eliminar tu cuenta, consulta
@@ -793,7 +830,7 @@ fecha.</p>
 """
     if lang == "it":
         cndp_line = (
-            f"<p>Dichiarazione alla CNDP (Marocco): {cndp}.</p>" if cndp else ""
+            f"<p>Autorizzazione della CNDP (Marocco) n. {cndp}.</p>" if cndp else "<p>Questo trattamento è stato sottoposto alla CNDP (autorità marocchina per la protezione dei dati) per l'autorizzazione; la richiesta è in esame.</p>"
         )
         return "Informativa sulla privacy", f"""
 <h1 class="page-title">Informativa sulla privacy</h1>
@@ -848,7 +885,7 @@ un'impronta cifrata e non reversibile (con una chiave segreta), per al massimo
 incontra un errore, viene inviata una segnalazione anonima a Sentry (ospitato
 nell'Unione Europea, Francoforte): l'errore, il modello e la versione del
 telefono, la versione dell'app, la riwaya e la lingua scelte. Non contiene
-account, e-mail, testo digitato né screenshot. Conservata al massimo 90 giorni.
+account, e-mail, testo digitato né screenshot. Conservata 30 giorni.
 Puoi disattivarla: Impostazioni → Informazioni → «Invia segnalazioni di
 arresto anomalo».</li>
 <li><strong>Recita a memoria</strong> (scheda Memorizza, se la funzione è
@@ -891,6 +928,19 @@ Prima dell'invio del codice compare una verifica anti-robot di Cloudflare
 (Turnstile): vede l'indirizzo IP e informazioni tecniche del telefono durante
 la verifica, senza cookie pubblicitari né tracciamento. I dati sono conservati
 finché l'account esiste e cancellati alla sua eliminazione.</p>
+
+<h2>Consenso e trasferimenti all'estero</h2>
+<p>Le note e i progressi di memorizzazione riguardano la pratica religiosa:
+sono dati sensibili ai sensi della legge marocchina 09-08. Vengono inviati
+solo con un account, e la creazione dell'account richiede di spuntare una
+casella di consenso esplicito, sotto un'informativa. I dati degli account sono
+ospitati nell'Unione europea (Supabase, Francoforte; codici di accesso inviati
+da Resend da Dublino; errori su Sentry, Francoforte). Questi fornitori hanno
+sede negli Stati Uniti o a Singapore e possono trattare dati fuori
+dall'Unione europea, con contratti di trattamento che includono le clausole
+contrattuali tipo della Commissione europea. Un account eliminato viene
+cancellato 30 giorni dopo la richiesta (periodo in cui la cancellazione può
+essere annullata).</p>
 
 <h2>I tuoi diritti</h2>
 <p>Puoi accedere ai tuoi dati, correggerli o chiederne la cancellazione (legge
@@ -953,7 +1003,7 @@ EveryAyah. وكما في أي صفحة ويب،
 <li><strong>تقارير الأعطال:</strong> إذا توقف التطبيق أو صادف خطأً، يُرسَل
 تقرير مجهول الهوية إلى Sentry (مستضاف في الاتحاد الأوروبي، فرانكفورت): الخطأ،
 وطراز الهاتف وإصدار نظامه، وإصدار التطبيق، والرواية واللغة المختارتان. ولا يحتوي
-على حساب ولا بريد إلكتروني ولا نص مكتوب ولا لقطة شاشة. ويُحفظ 90 يومًا على الأكثر.
+على حساب ولا بريد إلكتروني ولا نص مكتوب ولا لقطة شاشة. ويُحفظ 30 يومًا.
 ويمكنك إيقافه: الإعدادات ← حول التطبيق ← «إرسال تقارير الأعطال».</li>
 <li><strong>التسميع غيبًا</strong> (قسم الحفظ، إن كان متاحًا): يعالج صوتَك نظامُ التعرّف
 على الكلام في هاتفك (Google على أندرويد). ولا يسجّل عِلِّيُّون الصوت.</li>
@@ -986,6 +1036,16 @@ EveryAyah. وكما في أي صفحة ويب،
 Cloudflare ‏(Turnstile) للتمييز بين الإنسان والبرامج الآلية: يرى عنوان IP
 ومعلومات تقنية عن الهاتف أثناء التحقق فقط، دون ملفات تعريف إعلانية ولا تتبّع. وتُحفظ ما دام الحساب قائمًا، وتُمحى
 عند حذفه.</p>
+
+<h2>الموافقة ونقل البيانات إلى الخارج</h2>
+<p>تتعلق الملاحظات وتقدّم الحفظ بالممارسة الدينية، فهي معطيات حساسة بمفهوم
+القانون المغربي 09-08. لا تُرسَل إلا مع حساب، ويتطلب إنشاء الحساب وضع علامة
+في خانة موافقة صريحة تحت إشعار إعلامي. تُستضاف بيانات الحسابات داخل الاتحاد
+الأوروبي (Supabase في فرانكفورت، ورموز الدخول ترسلها Resend من دبلن، وتقارير
+الأعطال لدى Sentry في فرانكفورت). وهذه الجهات مؤسسة في الولايات المتحدة أو
+سنغافورة وقد تعالج بيانات خارج الاتحاد الأوروبي، في إطار عقود معالجة تتضمن
+البنود التعاقدية النموذجية للمفوضية الأوروبية. ويُمحى الحساب المحذوف بعد 30
+يومًا من الطلب، ويمكن إلغاء الحذف خلال هذه المدة.</p>
 
 <h2>حقوقك</h2>
 <p>يحق لك الاطلاع على معطياتك وتصحيحها وطلب محوها (القانون المغربي 09-08 وما
