@@ -979,8 +979,7 @@ def donate(lang: str) -> tuple[str, str]:
 Les dons servent à le faire fonctionner et à l'améliorer : serveurs, envoi des
 e-mails de connexion, publication sur les boutiques d'applications, travail sur
 de nouvelles fonctions.</p>
-<p>Les dons en ligne ouvriront prochainement sur cette page. D'ici là, pour
-proposer votre aide, écrivez à {mail}.</p>
+<p>Pour proposer votre aide, écrivez à {mail}.</p>
 <p class="note">Faire connaître l'application autour de vous, ou signaler une
 erreur dans le texte, est aussi une aide précieuse.</p>
 """
@@ -990,8 +989,7 @@ erreur dans le texte, est aussi une aide précieuse.</p>
 <p>Illiyun is free, without ads and without paid features, and will stay that
 way. Donations keep it running and improving: servers, sign-in emails, app
 store publication, work on new features.</p>
-<p>Online donations will open on this page soon. Until then, to offer your
-help, write to {mail}.</p>
+<p>To offer your help, write to {mail}.</p>
 <p class="note">Telling others about the app, or reporting a mistake in the
 text, is valuable help too.</p>
 """
@@ -1002,8 +1000,7 @@ text, is valuable help too.</p>
 siéndolo. Las donaciones sirven para mantenerlo y mejorarlo: servidores, envío
 de los correos de conexión, publicación en las tiendas de aplicaciones,
 trabajo en nuevas funciones.</p>
-<p>Las donaciones en línea se abrirán pronto en esta página. Mientras tanto,
-para ofrecer tu ayuda, escribe a {mail}.</p>
+<p>Para ofrecer tu ayuda, escribe a {mail}.</p>
 <p class="note">Dar a conocer la aplicación a tu alrededor, o señalar un error
 en el texto, también es una ayuda valiosa.</p>
 """
@@ -1014,8 +1011,7 @@ en el texto, también es una ayuda valiosa.</p>
 resterà. Le donazioni servono a farlo funzionare e a migliorarlo: server,
 invio delle e-mail di accesso, pubblicazione negli store, lavoro su nuove
 funzioni.</p>
-<p>Le donazioni online apriranno presto su questa pagina. Nel frattempo, per
-offrire il tuo aiuto, scrivi a {mail}.</p>
+<p>Per offrire il tuo aiuto, scrivi a {mail}.</p>
 <p class="note">Far conoscere l'app intorno a te, o segnalare un errore nel
 testo, è anche un aiuto prezioso.</p>
 """
@@ -1024,8 +1020,7 @@ testo, è anche un aiuto prezioso.</p>
 <p>عِلِّيُّون مجاني بلا إعلانات ولا ميزات مدفوعة، وسيبقى كذلك. وتعين التبرعات على
 تشغيله وتحسينه: الخوادم، ورسائل الدخول، والنشر في متاجر التطبيقات، والعمل على
 ميزات جديدة.</p>
-<p>سيُفتح باب التبرع عبر الإنترنت قريبًا في هذه الصفحة. وإلى ذلك الحين، إن أردت
-المساعدة فراسلنا على {mail}.</p>
+<p>إن أردت المساعدة فراسلنا على {mail}.</p>
 <p class="note">والتعريف بالتطبيق لمن حولك، أو التنبيه على خطأ في النص، عونٌ
 ثمين كذلك.</p>
 """

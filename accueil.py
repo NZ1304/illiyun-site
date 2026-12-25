@@ -16,7 +16,6 @@ from textes import (
     PRIERES,
     RACINES_FATIHA,
     TEXTES,
-    VILLES,
 )
 
 ASSETS = Path(__file__).parent / "assets"
@@ -68,7 +67,6 @@ def donnees(lang: str) -> str:
         {"hafs": "حفص", "warsh": "ورش"} if lang == "ar" else {"hafs": "Hafs", "warsh": "Warsh"}
     )
     contenu = {
-        "villes": VILLES.get(lang, {}),
         "lire": {
             "riwaya": d["riwaya"],
             "riwayat": riwayat,

@@ -855,34 +855,3 @@ DEMOS["it"] = {
     "tasbih": "Tasbih",
     "pensee": "Tocca un dhikr: sale nel cielo. Toccalo ancora e cresce.",
 }
-
-# Noms de quelques villes de fuseau dans la langue de la page (sinon le nom de
-# l'app : anglais, ou arabe pour la page arabe).
-VILLES = {
-    "fr": {
-        "Africa/Algiers": "Alger", "Africa/Cairo": "Le Caire", "Africa/Tripoli": "Tripoli",
-        "Asia/Beirut": "Beyrouth", "Asia/Damascus": "Damas", "Asia/Dubai": "Dubaï",
-        "Asia/Jerusalem": "Jérusalem", "Asia/Riyadh": "Djeddah", "Asia/Kuwait": "Koweït",
-        "Europe/Brussels": "Bruxelles", "Europe/London": "Londres", "Europe/Rome": "Rome",
-        "Europe/Vienna": "Vienne", "Europe/Zurich": "Zurich", "America/New_York": "New York",
-        "America/Toronto": "Toronto", "America/Montreal": "Montréal",
-        "Africa/El_Aaiun": "Laâyoune", "Europe/Lisbon": "Lisbonne",
-    },
-    "es": {
-        "Africa/Algiers": "Argel", "Africa/Cairo": "El Cairo", "Africa/Tunis": "Túnez",
-        "Asia/Dubai": "Dubái", "Asia/Riyadh": "Yeda", "Europe/Brussels": "Bruselas",
-        "Europe/London": "Londres", "Europe/Paris": "París", "Europe/Berlin": "Berlín",
-        "Europe/Rome": "Roma", "America/New_York": "Nueva York",
-        "America/Mexico_City": "Ciudad de México", "America/Bogota": "Bogotá",
-        "Africa/El_Aaiun": "El Aaiún", "Europe/Lisbon": "Lisboa",
-    },
-    "it": {
-        "Africa/Algiers": "Algeri", "Africa/Cairo": "Il Cairo", "Africa/Tunis": "Tunisi",
-        "Asia/Riyadh": "Gedda", "Europe/Brussels": "Bruxelles", "Europe/London": "Londra",
-        "Europe/Paris": "Parigi", "Europe/Berlin": "Berlino", "Europe/Rome": "Roma",
-        "Europe/Zurich": "Zurigo", "America/New_York": "New York",
-        "Africa/El_Aaiun": "Laayoune", "Europe/Lisbon": "Lisbona",
-    },
-    "en": {"America/New_York": "New York"},
-    "ar": {"Europe/Madrid": "مدريد"},
-}

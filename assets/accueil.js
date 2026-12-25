@@ -246,7 +246,7 @@
     else addEventListener("load", suite, { once: true });
   }
 
-  /* ── Heures de prière ── */
+  /* ── Heures de prière : l'heure seule, jamais le nom de la ville (Nour) ── */
   function heures() {
     const H = window.Heures;
     const j = H && H.jour();
@@ -254,7 +254,6 @@
     const noms = { lire: "fajr", ecouter: "dhuhr", memoriser: "asr", comprendre: "maghrib", ensemble: "isha" };
     const douze = new Intl.DateTimeFormat(REGION, { hour: "numeric" }).resolvedOptions().hour12;
     const f = new Intl.DateTimeFormat(REGION, { hour: douze ? "numeric" : "2-digit", minute: "2-digit" });
-    const ville = TEXTE.villes[H.ici.zone] || (LANGUE === "ar" && H.ici.ar) || H.ici.nom;
     const nom = Object.fromEntries(
       Object.entries(noms).map(([id, p]) => [p, $(`#${id} .priere`).textContent]),
     );
@@ -263,14 +262,13 @@
       const n = H.prochaine();
       if (!n) return;
       $(".quand", coin).textContent = `${nom[n.name]} ${f.format(n.at)}`;
-      coin.title = ville;
       coin.hidden = false;
     };
     annoncer();
     setInterval(annoncer, 30000);
     for (const id in noms) {
       const p = $(`#${id} .horaire`);
-      if (p) p.textContent = `${f.format(j[noms[id]])}${LANGUE === "ar" ? "، " : ", "}${ville}`;
+      if (p) p.textContent = f.format(j[noms[id]]);
     }
   }
 
