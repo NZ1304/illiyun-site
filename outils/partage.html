@@ -1,0 +1,21 @@
+<!doctype html>
+<!-- Image de partage (assets/partage.jpg, 1200 × 630) : ouvrir cette page dans
+     une fenêtre de 1200 × 630 et la capturer (voir README). -->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<style>
+  body { margin: 0; width: 1200px; height: 630px; overflow: hidden; background: #0a1330; }
+  .ciel { position: absolute; inset: 0; background: url("../assets/ciel/night-l.jpg") 50% 66% / cover; }
+  .ciel::after { content: ""; position: absolute; inset: 0; background: radial-gradient(60% 75% at 50% 45%, rgb(5 10 30 / 0.3), transparent 75%), linear-gradient(rgb(5 10 30 / 0.2), transparent 45%, rgb(5 10 30 / 0.4)); }
+  img { position: absolute; left: 50%; top: 292px; width: 560px; transform: translate(-50%, -50%); filter: drop-shadow(0 4px 26px rgb(3 8 24 / 0.6)); }
+  p { position: absolute; left: 0; right: 0; bottom: 48px; margin: 0; color: #fff; font: 700 34px/1 system-ui, sans-serif; letter-spacing: 0.16em; text-indent: 0.16em; text-align: center; text-shadow: 0 2px 14px rgb(3 8 24 / 0.7); }
+</style>
+</head>
+<body>
+<div class="ciel"></div>
+<img src="../assets/calligraphie.webp" alt="">
+<p>ILLIYUN</p>
+</body>
+</html>

@@ -3,34 +3,81 @@
 Site statique de l'application Illiyun (عِلِّيُّون), dans les mêmes langues que l'app (fr / ar / en / es / it),
 publié avec GitHub Pages. Aucun outil de build : Python 3 suffit.
 
-## Pages
+## Adresses à ne jamais changer
+
+Elles figurent dans le dossier CNDP, les fiches App Store et Google Play et l'app
+elle-même (`src/utils/site.ts`, `TurnstileCaptcha.tsx`) :
 
 | Page | Rôle |
 |---|---|
+| `index.html` | Redirige vers la langue du navigateur (une des cinq, sinon fr) |
 | `fr/`, `ar/`, `en/`, `es/`, `it/` | Présentation de l'app |
-| `*/privacy.html` | Politique de confidentialité (Play Store, loi 09-08) |
+| `*/privacy.html` | Politique de confidentialité (stores, loi 09-08) |
 | `*/delete-account.html` | Demande de suppression de compte (exigée par Google Play pour les apps avec compte) |
 | `*/donate.html` | Soutenir l'app (dons en ligne : à ouvrir) |
-| `index.html` | Redirige vers la langue du navigateur (une des cinq, sinon fr) |
+| `captcha.html` | CAPTCHA de la connexion dans l'app : ne pas y toucher |
+
+Une refonte graphique ne change pas un mot des pages `privacy`, `delete-account` et
+`donate`, ni leur date. Modifier leur texte : changer aussi `UPDATED`, et vérifier que
+le dossier CNDP dit la même chose.
 
 ## Modifier
 
-Tous les textes sont dans `build.py`. Après une modification :
+| Fichier | Contenu |
+|---|---|
+| `build.py` | Réglages, pages de texte (confidentialité, suppression, soutien), en-tête, pied, page racine, CAPTCHA |
+| `textes.py` | Textes de l'accueil et de ses démonstrations, dans les cinq langues |
+| `accueil.py` | Gabarit de l'accueil |
+| `assets/style.css` | Couleurs, polices, éléments communs, pages de texte |
+| `assets/accueil.css`, `assets/accueil.js` | Accueil : ciel, récitation mondiale, démonstrations |
+| `outils/` | Fabrique les données et les médias à partir de l'app (voir plus bas) |
+
+Après une modification :
 
 ```bash
 python build.py
 git add -A && git commit -m "..." && git pull --rebase && git push
 ```
 
-Les pages HTML générées sont commitées (GitHub Pages les sert telles quelles).
+Les pages HTML générées sont commitées (GitHub Pages les sert telles quelles). Pour
+voir le site avant de publier : `python -m http.server`, puis `localhost:8000/fr/`.
 
-## À compléter dans `build.py`
+## L'accueil
 
-- `CONTROLLER` : responsable du traitement (nom, ville), pour la politique de confidentialité.
-- `CNDP_DECLARATION` : numéro de déclaration CNDP, une fois obtenu (sinon la ligne n'apparaît pas).
-- `APP_STORE_URL`, `PLAY_URL` : liens App Store et Google Play, une fois l'app publiée (remplacent « Bientôt sur l'App Store et Google Play »).
-- `CONTACT_EMAIL` : adresse de contact, `contact@illiyun.app` depuis le 25 octobre 2026.
+« Le Coran, de l'aube à la nuit » : la page suit une journée. À l'ouverture, le ciel de
+l'app à l'heure de la ville du visiteur (déduite du fuseau horaire, dans le navigateur)
+et le verset de la récitation mondiale, le même qu'au même instant dans l'app. En
+descendant, une prière, un ciel et une fonction : Fajr et Lire, Dhuhr et Écouter, Asr
+et Mémoriser, Maghrib et Comprendre, Isha et Réciter ensemble. L'aube revient, puis
+l'origine du nom (83:18-19), la promesse et l'installation.
+
+- Aucun cookie, aucune mesure, aucune requête vers un tiers : la page Confidentialité
+  le dit, cela doit rester vrai. C'est pourquoi la démonstration « Écouter » est sans
+  son (les récitations viennent d'EveryAyah).
+- Mouvement réduit (réglage du téléphone) : images fixes. Le pied de page a aussi un
+  bouton « Arrêter les animations ».
+- N'annoncer que ce que contient la version publiée sur l'App Store.
+
+Données tirées de l'app, à refaire si l'app change (commandes en tête de chaque
+fichier ; il faut le dépôt `qurapp` à côté) :
+
+| Outil | Écrit | À refaire quand |
+|---|---|---|
+| `outils/recitation.ts` | `assets/recitation/` | le calendrier de la récitation mondiale change (`sync-timeline.json`, `verseChunks.ts`) : sinon le site et l'app ne montrent plus le même verset |
+| `outils/heures.ts` | `assets/heures.js` | le calcul des heures de prière change (`prayerTimes.ts`) |
+| `outils/demos.py` | `assets/demos.json`, `assets/mushaf/`, deux polices | thèmes, minutages ou racines |
+| `outils/ciel.py` | `assets/ciel/` | les vidéos du ciel |
+| `outils/partage.html` | `assets/partage.jpg` (à capturer en 1200 × 630) | l'image des liens partagés |
+
+## Reste à faire
+
+- `PLAY_URL` (`build.py`) : lien Google Play, une fois l'app publiée. Le bouton apparaît et
+  « Bientôt sur Google Play » disparaît partout.
+- `CNDP_DECLARATION` (`build.py`) : numéro de déclaration CNDP, une fois obtenu (sinon la ligne n'apparaît pas).
 - Page Soutenir : lien de don, une fois le moyen de paiement choisi. Attention : Google Play n'accepte les liens de don dans l'app que pour des organismes exonérés d'impôts ; sur le site, pas de restriction.
+
+Déjà remplis : `APP_STORE_URL` (en ligne depuis le 11 décembre 2026), `CONTROLLER`
+(responsable du traitement), `CONTACT_EMAIL` (`contact@illiyun.app`).
 
 ## Publication et domaine
 
@@ -69,5 +116,12 @@ Plus tard : le même domaine comme adresse d'envoi des codes de connexion
 
 ## Polices et crédits
 
-Polices hébergées sur le site (aucune requête vers un tiers) : Uthmanic Hafs (Complexe du Roi Fahd),
-Noto Naskh Arabic (OFL 1.1), Source Serif 4 (OFL 1.1). Logo (12 décembre 2026) : celui de l'app — calligraphie dorée dans son cercle (écran d'ouverture) en haut de l'accueil, icône émeraude et or pour le favicon et l'icône iPhone ; tirés de `qurapp/assets/images` (`splash-logo.png`, `icon.png`).
+Tout est servi par le site. Polices (`assets/fonts/LICENCES.txt`) : Uthmanic Hafs,
+Uthmanic Warsh et police de la page 1 du mushaf (Complexe du Roi Fahd) ; Cormorant
+Garamond, Source Serif 4, Scheherazade New et Noto Naskh Arabic (OFL 1.1).
+Minutage des mots : quran-align, Collin Fair (CC BY 4.0). Heures de prière : adhan-js
+(MIT). Icône de mosquée : Tabler Icons (MIT).
+
+Logo : celui de l'app. Calligraphie dorée (`calligraphie.webp`) et icône émeraude et or
+pour le favicon et l'icône iPhone, tirées de `qurapp/assets/images`. `logo.png`
+(ancien en-tête) reste en place pour les liens qui l'utiliseraient.

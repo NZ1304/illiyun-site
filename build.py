@@ -4,10 +4,17 @@
 
 Écrit fr/, ar/, en/, es/, it/ (index, privacy, delete-account, donate) et la page
 racine index.html (choix de la langue). Rien à installer : Python 3 seul.
-Modifier les textes ci-dessous, relancer, puis commiter les fichiers générés.
+Textes de l'accueil : textes.py (gabarit : accueil.py). Confidentialité,
+suppression de compte, soutien : ci-dessous. Relancer, puis commiter les
+fichiers générés.
 """
 
+import hashlib
+import json
+import re
 from pathlib import Path
+
+import accueil
 
 ROOT = Path(__file__).parent
 
@@ -17,9 +24,10 @@ CONTACT_EMAIL = "contact@illiyun.app"
 # connexion dans l'app ; widget limité au domaine illiyun.app). Publique par
 # nature ; la clé secrète est dans Supabase, jamais ici.
 TURNSTILE_SITE_KEY = "0x4AAAAAAF_9woeiSgPrcGGb"
-# Liens des stores : None tant que l'app n'y est pas publiée.
+# Liens des stores. PLAY_URL : None tant que l'app n'est pas sur Google Play ;
+# une fois rempli, le bouton apparaît et « Bientôt sur Google Play » disparaît.
+APP_STORE_URL = "https://apps.apple.com/app/id6835255492"
 PLAY_URL = None
-APP_STORE_URL = None
 # Responsable du traitement (loi 09-08) : à compléter (nom, ville).
 CONTROLLER = {
     "fr": "Noure ZENATI, éditeur de l'application Illiyun (Rabat, Maroc)",
@@ -38,6 +46,8 @@ UPDATED = {
     "it": "20 dicembre 2026",
 }
 
+SITE = "https://illiyun.app/"
+
 # Mêmes langues que l'app (Nour, 2026-12-12) : arabe, français, anglais,
 # espagnol, italien.
 LANGS = ["fr", "ar", "en", "es", "it"]
@@ -48,19 +58,20 @@ LANG_NAMES = {
     "es": "Español",
     "it": "Italiano",
 }
-
-# Sourate al-Muṭaffifīn 83:18-19, d'où vient le nom de l'app (texte Hafs du
-# Mushaf, police Uthmanic Hafs ; les numéros sont dessinés dans la rosace).
-VERSE_WORDS = [
-    "كـَلَّآ", "إِنَّ", "كِتَٰبَ", "ٱلۡأَبۡرَارِ", "لَفِي", "عِلِّيِّينَ", "#١٨",
-    "وَمَآ", "أَدۡرَىٰكَ", "مَا", "عِلِّيُّونَ", "#١٩",
-]
-
-STAR = (
-    '<svg class="star" viewBox="0 0 28 28" aria-hidden="true">'
-    '<path fill="none" stroke="currentColor" stroke-width="1.4" '
-    'd="M7 7h14v14H7zM14 4.1 23.9 14 14 23.9 4.1 14z"/></svg>'
-)
+PASSER = {
+    "fr": "Aller au contenu",
+    "ar": "انتقل إلى المحتوى",
+    "en": "Skip to content",
+    "es": "Ir al contenido",
+    "it": "Vai al contenuto",
+}
+SOMMAIRE = {
+    "fr": "Sommaire",
+    "ar": "المحتويات",
+    "en": "Contents",
+    "es": "Contenido",
+    "it": "Indice",
+}
 
 # ── Textes communs ───────────────────────────────────────────────────────
 T = {
@@ -75,8 +86,6 @@ T = {
             "QUL. Dictionnaires : al-Mufradāt (OpenITI), Lane's Lexicon. "
             "Récitations : EveryAyah, MP3Quran."
         ),
-        "verse_ref": "Sourate al-Muṭaffifīn, versets 18 et 19",
-        "home_title": "Illiyun, le Coran à lire et à comprendre",
         "home_desc": (
             "Application gratuite et sans publicité pour lire, écouter, "
             "comprendre et mémoriser le Coran, en Hafs ou en Warsh."
@@ -93,8 +102,6 @@ T = {
             "Dictionaries: al-Mufradāt (OpenITI), Lane's Lexicon. "
             "Recitations: EveryAyah, MP3Quran."
         ),
-        "verse_ref": "Surah al-Muṭaffifīn, verses 18 and 19",
-        "home_title": "Illiyun, the Quran to read and understand",
         "home_desc": (
             "A free, ad-free app to read, listen to, understand and memorize "
             "the Quran, in Hafs or Warsh."
@@ -111,8 +118,6 @@ T = {
             "المعاجم: المفردات للراغب (OpenITI)، ومعجم لين. "
             "التلاوات: EveryAyah وMP3Quran."
         ),
-        "verse_ref": "سورة المطففين، الآيتان 18 و19",
-        "home_title": "عِلِّيُّون، القرآن قراءةً وفهمًا",
         "home_desc": (
             "تطبيق مجاني بلا إعلانات لقراءة القرآن والاستماع إليه وفهمه "
             "وحفظه، برواية حفص أو ورش."
@@ -131,8 +136,6 @@ T["es"] = {
         "Diccionarios: al-Mufradāt (OpenITI), Lane's Lexicon. "
         "Recitaciones: EveryAyah, MP3Quran."
     ),
-    "verse_ref": "Sura al-Muṭaffifīn, aleyas 18 y 19",
-    "home_title": "Illiyun, el Corán para leer y comprender",
     "home_desc": (
         "Aplicación gratuita y sin publicidad para leer, escuchar, comprender "
         "y memorizar el Corán, en Hafs o en Warsh."
@@ -149,286 +152,11 @@ T["it"] = {
         "Dizionari: al-Mufradāt (OpenITI), Lane's Lexicon. "
         "Recitazioni: EveryAyah, MP3Quran."
     ),
-    "verse_ref": "Sura al-Muṭaffifīn, versetti 18 e 19",
-    "home_title": "Illiyun, il Corano da leggere e comprendere",
     "home_desc": (
         "App gratuita e senza pubblicità per leggere, ascoltare, comprendere "
         "e memorizzare il Corano, in Hafs o in Warsh."
     ),
 }
-
-# ── Accueil ──────────────────────────────────────────────────────────────
-HOME = {
-    "fr": {
-        "h1": "Illiyun",
-        "lead": (
-            "Lire le Coran page par page, tel qu'il est imprimé, puis "
-            "comprendre chaque verset et chaque mot."
-        ),
-        "status": "Bientôt sur l'App Store et Google Play.",
-        "play": "Télécharger sur Google Play",
-        "appstore": "Télécharger sur l'App Store",
-        "body": f"""
-<h2>Lire</h2>
-<p>Le mushaf de Médine en Hafs et le mushaf Warsh au pointage maghrébin, avec
-la mise en page exacte de chaque page. Touchez un mot pour ouvrir sa
-définition ; un appui long ouvre le verset, son tafsir et sa traduction.</p>
-<p>Pour le confort des yeux : zoom à deux doigts, apparence claire ou sombre,
-plusieurs thèmes, couleurs du tajwīd et mode daltonien. Les mots que vous avez
-mémorisés peuvent s'afficher en couleur sur la page.</p>
-
-<h2>Écouter</h2>
-<p>De grands récitateurs en Hafs et en Warsh, dont Omar Al-Qazabri, verset par
-verset ou en continu, avec le texte qui suit la voix mot à mot. Répétition d'un
-passage pour apprendre, vitesse réglable, minuterie d'arrêt, et
-téléchargement pour écouter sans connexion.</p>
-
-<h2>Comprendre</h2>
-<p>Pour chaque verset, des tafsirs et des traductions en arabe, français,
-anglais, espagnol et italien. Chaque mot mène à sa traduction mot à mot, à sa
-racine et au Lexique Illiyun, avec les autres mots de la même racine.</p>
-
-<h2>Mémoriser</h2>
-<p>Marquez chaque mot su ou difficile, masquez le texte pour vous tester,
-récitez de mémoire, et suivez votre progression sourate par sourate. Vos
-difficultés sont rassemblées pour y revenir.</p>
-
-<h2>Le ciel et la récitation mondiale</h2>
-<p>L'accueil s'ouvre sur un ciel animé qui suit les heures de prière de votre
-ville, avec la prochaine prière toujours en vue. En plein écran, rejoignez la
-récitation mondiale : le même verset, au même moment, pour tous les lecteurs
-d'Illiyun, avec des boutons de tasbīḥ pour votre dhikr.</p>
-
-<h2>Chercher et garder le fil</h2>
-<p>Recherche d'un passage, d'un verset ou d'un mot, même tapé sans voyelles.
-Reprise de la lecture là où vous vous êtes arrêté, signets en couleur, notes
-personnelles sur les versets, mot du jour, et partage d'un verset en image.
-Aucun compte n'est nécessaire.</p>
-
-{STAR}
-
-<h2>Gratuit, sans publicité</h2>
-<p>Illiyun n'a ni publicité, ni fonction payante, ni mesure d'audience. Si
-vous souhaitez participer à ses frais, la page <a href="donate.html">Soutenir</a>
-explique comment.</p>
-""",
-    },
-    "en": {
-        "h1": "Illiyun",
-        "lead": (
-            "Read the Quran page by page, as it is printed, then understand "
-            "each verse and each word."
-        ),
-        "status": "Coming soon to the App Store and Google Play.",
-        "play": "Get it on Google Play",
-        "appstore": "Download on the App Store",
-        "body": f"""
-<h2>Read</h2>
-<p>The Madinah mushaf in Hafs and the Warsh mushaf in Maghrebi script, with the
-exact layout of every page. Tap a word to open its definition; a long press
-opens the verse, its tafsir and its translation.</p>
-<p>For tired eyes: pinch zoom, light or dark appearance, several themes,
-tajweed colours and a colour-blind mode. The words you have memorized can be
-shown in colour on the page.</p>
-
-<h2>Listen</h2>
-<p>Great reciters in Hafs and Warsh, including Omar Al-Qazabri, verse by verse
-or continuously, with the text following the voice word by word. Repeat a
-passage to learn it, adjust the speed, set a sleep timer, and download to
-listen offline.</p>
-
-<h2>Understand</h2>
-<p>For each verse, tafsirs and translations in Arabic, French, English,
-Spanish and Italian. Each word leads to its word-by-word translation, its root
-and the Illiyun Lexicon, with the other words of the same root.</p>
-
-<h2>Memorize</h2>
-<p>Mark each word known or difficult, hide the text to test yourself, recite
-from memory, and follow your progress surah by surah. Your difficulties are
-gathered in one place to come back to.</p>
-
-<h2>The sky and the worldwide recitation</h2>
-<p>The home screen opens on an animated sky that follows the prayer times of
-your city, with the next prayer always in view. In full screen, join the
-worldwide recitation: the same verse, at the same moment, for every Illiyun
-reader, with tasbih buttons for your dhikr.</p>
-
-<h2>Search and keep your place</h2>
-<p>Search for a passage, a verse or a word, even typed without vowels. Resume
-where you stopped, colour bookmarks, personal notes on verses, a word of the
-day, and share a verse as an image. No account needed.</p>
-
-{STAR}
-
-<h2>Free, without ads</h2>
-<p>Illiyun has no ads, no paid features and no audience tracking. If you would
-like to help with its costs, the <a href="donate.html">Support</a> page
-explains how.</p>
-""",
-    },
-    "ar": {
-        "h1": "عِلِّيُّون",
-        "lead": (
-            "اقرأ القرآن صفحةً صفحة كما هو في المصحف المطبوع، ثم افهم كل آية "
-            "وكل كلمة."
-        ),
-        "status": "قريبًا على App Store وGoogle Play.",
-        "play": "حمّله من Google Play",
-        "appstore": "حمّله من App Store",
-        "body": f"""
-<h2>القراءة</h2>
-<p>مصحف المدينة برواية حفص، ومصحف ورش بالضبط المغربي، بترتيب كل صفحة كما هو في
-المطبوع. المس كلمةً لتفتح معناها، واضغط مطوّلًا لتفتح الآية وتفسيرها
-وترجمتها.</p>
-<p>ولراحة العين: تكبير بإصبعين، ومظهر فاتح أو داكن، وعدة سمات، وألوان التجويد،
-ووضع لعمى الألوان. ويمكن أن تظهر الكلمات التي حفظتها ملوّنةً على الصفحة.</p>
-
-<h2>الاستماع</h2>
-<p>كبار القرّاء برواية حفص وورش، ومنهم عمر القزابري، آيةً آية أو متتابعًا، والنص
-يتبع الصوت كلمةً كلمة. تكرار مقطع للحفظ، وضبط السرعة، ومؤقّت للإيقاف، والتنزيل
-للاستماع دون اتصال.</p>
-
-<h2>الفهم</h2>
-<p>لكل آية تفاسير وترجمات بالعربية والفرنسية والإنجليزية والإسبانية
-والإيطالية. وكل كلمة تقود إلى ترجمتها كلمةً كلمة، وإلى جذرها، وإلى معجم
-عِلِّيُّون مع سائر كلمات الجذر نفسه.</p>
-
-<h2>الحفظ</h2>
-<p>علِّم كل كلمة محفوظة أو صعبة، وأخفِ النص لتختبر نفسك، وسمِّع غيبًا، وتابع
-تقدّمك سورةً سورة. وتُجمع مواضع الصعوبة في مكان واحد لترجع إليها.</p>
-
-<h2>السماء والتلاوة العالمية</h2>
-<p>تُفتح الصفحة الرئيسية على سماء متحركة تتبع أوقات الصلاة في مدينتك، والصلاة
-القادمة ظاهرة دائمًا. وفي ملء الشاشة، انضم إلى التلاوة العالمية: الآية نفسها في
-اللحظة نفسها لكل قرّاء عِلِّيُّون، مع أزرار للتسبيح والذكر.</p>
-
-<h2>البحث ومتابعة القراءة</h2>
-<p>ابحث عن مقطع أو آية أو كلمة، ولو كتبتها دون تشكيل. استئناف القراءة من حيث
-توقفت، وعلامات ملوّنة، وملاحظات شخصية على الآيات، وكلمة اليوم، ومشاركة الآية
-كصورة. لا حاجة إلى حساب.</p>
-
-{STAR}
-
-<h2>مجاني بلا إعلانات</h2>
-<p>ليس في عِلِّيُّون إعلانات ولا ميزات مدفوعة ولا تتبّع للزوار. إن أردت المساهمة
-في نفقاته، فصفحة <a href="donate.html">ادعم التطبيق</a> تشرح الطريقة.</p>
-""",
-    },
-}
-
-HOME["es"] = {
-    "h1": "Illiyun",
-    "lead": (
-        "Leer el Corán página a página, tal como está impreso, y luego "
-        "comprender cada aleya y cada palabra."
-    ),
-    "status": "Pronto en la App Store y Google Play.",
-    "play": "Descargar en Google Play",
-    "appstore": "Descargar en la App Store",
-    "body": f"""
-<h2>Leer</h2>
-<p>El mushaf de Medina en Hafs y el mushaf Warsh con la grafía magrebí, con la
-maquetación exacta de cada página. Toca una palabra para abrir su definición;
-una pulsación larga abre la aleya, su tafsir y su traducción.</p>
-<p>Para descansar la vista: zoom con dos dedos, apariencia clara u oscura,
-varios temas, colores del tajwīd y un modo para daltónicos. Las palabras que
-has memorizado pueden mostrarse en color en la página.</p>
-
-<h2>Escuchar</h2>
-<p>Grandes recitadores en Hafs y en Warsh, entre ellos Omar Al-Qazabri, aleya
-por aleya o de forma continua, con el texto siguiendo la voz palabra por
-palabra. Repetición de un pasaje para aprender, velocidad ajustable,
-temporizador y descarga para escuchar sin conexión.</p>
-
-<h2>Comprender</h2>
-<p>Para cada aleya, tafsires y traducciones en árabe, francés, inglés, español
-e italiano. Cada palabra lleva a su traducción palabra por palabra, a su raíz
-y al Léxico Illiyun, con las demás palabras de la misma raíz.</p>
-
-<h2>Memorizar</h2>
-<p>Marca cada palabra como sabida o difícil, oculta el texto para ponerte a
-prueba, recita de memoria y sigue tu progreso sura por sura. Tus dificultades
-se reúnen en un solo lugar para volver a ellas.</p>
-
-<h2>El cielo y la recitación mundial</h2>
-<p>La pantalla de inicio se abre sobre un cielo animado que sigue los horarios
-de oración de tu ciudad, con la próxima oración siempre a la vista. En
-pantalla completa, únete a la recitación mundial: la misma aleya, en el mismo
-momento, para todos los lectores de Illiyun, con botones de tasbīḥ para tu
-dhikr.</p>
-
-<h2>Buscar y no perder el hilo</h2>
-<p>Busca un pasaje, una aleya o una palabra, incluso escrita sin vocales.
-Retoma la lectura donde la dejaste, marcadores de colores, notas personales en
-las aleyas, palabra del día y comparte una aleya como imagen. No hace falta
-ninguna cuenta.</p>
-
-{STAR}
-
-<h2>Gratis y sin publicidad</h2>
-<p>Illiyun no tiene publicidad, ni funciones de pago, ni medición de audiencia.
-Si quieres contribuir a sus gastos, la página <a href="donate.html">Apoyar</a>
-explica cómo.</p>
-""",
-}
-HOME["it"] = {
-    "h1": "Illiyun",
-    "lead": (
-        "Leggere il Corano pagina per pagina, così com'è stampato, e poi "
-        "comprendere ogni versetto e ogni parola."
-    ),
-    "status": "Presto su App Store e Google Play.",
-    "play": "Scarica su Google Play",
-    "appstore": "Scarica su App Store",
-    "body": f"""
-<h2>Leggere</h2>
-<p>Il mushaf di Medina in Hafs e il mushaf Warsh in grafia magrebina, con
-l'impaginazione esatta di ogni pagina. Tocca una parola per aprirne la
-definizione; una pressione prolungata apre il versetto, il suo tafsir e la
-sua traduzione.</p>
-<p>Per il riposo degli occhi: zoom con due dita, aspetto chiaro o scuro, vari
-temi, colori del tajwīd e una modalità per daltonici. Le parole che hai
-memorizzato possono essere mostrate a colori sulla pagina.</p>
-
-<h2>Ascoltare</h2>
-<p>Grandi recitatori in Hafs e in Warsh, tra cui Omar Al-Qazabri, versetto per
-versetto o di seguito, con il testo che segue la voce parola per parola.
-Ripetizione di un passo per impararlo, velocità regolabile, timer di
-spegnimento e download per ascoltare offline.</p>
-
-<h2>Comprendere</h2>
-<p>Per ogni versetto, tafsir e traduzioni in arabo, francese, inglese,
-spagnolo e italiano. Ogni parola porta alla sua traduzione parola per parola,
-alla sua radice e al Lessico Illiyun, con le altre parole della stessa
-radice.</p>
-
-<h2>Memorizzare</h2>
-<p>Segna ogni parola come saputa o difficile, nascondi il testo per metterti
-alla prova, recita a memoria e segui i tuoi progressi sura per sura. Le tue
-difficoltà sono raccolte in un unico posto per tornarci.</p>
-
-<h2>Il cielo e la recitazione mondiale</h2>
-<p>La schermata iniziale si apre su un cielo animato che segue gli orari di
-preghiera della tua città, con la prossima preghiera sempre in vista. A
-schermo intero, unisciti alla recitazione mondiale: lo stesso versetto, nello
-stesso momento, per tutti i lettori di Illiyun, con pulsanti di tasbīḥ per il
-tuo dhikr.</p>
-
-<h2>Cercare e non perdere il filo</h2>
-<p>Cerca un passo, un versetto o una parola, anche scritta senza vocali.
-Riprendi la lettura dove l'avevi lasciata, segnalibri colorati, note personali
-sui versetti, parola del giorno e condividi un versetto come immagine. Nessun
-account necessario.</p>
-
-{STAR}
-
-<h2>Gratuito, senza pubblicità</h2>
-<p>Illiyun non ha pubblicità, né funzioni a pagamento, né misurazione del
-pubblico. Se desideri contribuire alle sue spese, la pagina
-<a href="donate.html">Sostieni</a> spiega come.</p>
-""",
-}
-
 
 # ── Confidentialité ──────────────────────────────────────────────────────
 def privacy(lang: str) -> tuple[str, str]:
@@ -1304,101 +1032,194 @@ testo, è anche un aiuto prezioso.</p>
 
 
 # ── Gabarit ──────────────────────────────────────────────────────────────
-def verse_html() -> str:
-    parts = []
-    for w in VERSE_WORDS:
-        if w.startswith("#"):
-            parts.append(f'<span class="w mark">{w[1:]}</span>')
-        else:
-            parts.append(f'<span class="w">{w}</span>')
-    return " ".join(parts)
+CHEVRON = (
+    '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" '
+    'fill="none" stroke="currentColor" stroke-width="1.6" '
+    'stroke-linecap="round" stroke-linejoin="round"/></svg>'
+)
 
 
-def page(lang: str, slug: str, title: str, body: str, hero: str = "") -> str:
-    t = T[lang]
-    rtl = ' dir="rtl"' if lang == "ar" else ""
+def version(nom: str) -> str:
+    """Adresse d'un fichier de assets/, suivie de son empreinte : après une
+    publication, aucun navigateur ne garde l'ancienne version."""
+    sha = hashlib.sha256((ROOT / "assets" / nom).read_bytes()).hexdigest()[:8]
+    return f"../assets/{nom}?v={sha}"
+
+
+def entete(lang: str, slug: str, gauche: str = "") -> str:
     langs = "\n".join(
-        f'<li><a href="../{l}/{slug}" lang="{l}"'
+        f'<li><a href="../{l}/{slug}" lang="{l}" hreflang="{l}"'
         + (' aria-current="true"' if l == lang else "")
         + f">{LANG_NAMES[l]}</a></li>"
         for l in LANGS
     )
-    full_title = t["home_title"] if slug == "index.html" else f"{title} — Illiyun"
-    return f"""<!doctype html>
-<html lang="{lang}"{rtl}>
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{full_title}</title>
-<meta name="description" content="{t['home_desc']}">
-<meta name="theme-color" content="#0b5d4b">
-<link rel="icon" href="../assets/favicon.png" type="image/png">
-<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
-<link rel="stylesheet" href="../assets/style.css">
-</head>
-<body>
-<header class="top">
-<div class="wrap">
-<a class="brand" href="index.html"><img src="../assets/favicon.png" alt="" width="28" height="28">{'عِلِّيُّون' if lang == 'ar' else 'Illiyun'}</a>
-<ul class="langs">
+    marque = "عِلِّيُّون" if lang == "ar" else "Illiyun"
+    gauche = gauche or (
+        '<a class="marque" href="index.html"><img src="../assets/favicon.png" alt="" '
+        f'width="32" height="32">{marque}</a>'
+    )
+    return f"""<header class="haut">
+{gauche}
+<details class="langues">
+<summary>{LANG_NAMES[lang]}{CHEVRON}</summary>
+<ul>
 {langs}
 </ul>
-</div>
-</header>
-{hero}
-<main>
-<div class="wrap">
-{body}
-</div>
-</main>
-<footer>
-<div class="wrap">
-<nav aria-label="{t['nav_contact']}">
+</details>
+</header>"""
+
+
+def pied(lang: str, plus: str = "", credits: str = "") -> str:
+    t = T[lang]
+    return f"""<footer class="pied">
+<nav aria-label="Illiyun">
 <ul>
 <li><a href="privacy.html">{t['nav_privacy']}</a></li>
 <li><a href="delete-account.html">{t['nav_delete']}</a></li>
 <li><a href="donate.html">{t['nav_donate']}</a></li>
-<li><a href="mailto:{CONTACT_EMAIL}">{t['nav_contact']}</a></li>
+<li><a href="mailto:{CONTACT_EMAIL}">{t['nav_contact']}</a></li>{plus}
 </ul>
 </nav>
-<p class="credits">{t['credits']}</p>
+<p class="credits">{t['credits']}{credits}</p>
+</footer>"""
+
+
+def adresse(lang: str, slug: str) -> str:
+    """Adresse publique d'une page. Elles figurent dans le dossier CNDP, les
+    fiches App Store et Google Play et l'app elle-même : ne jamais les changer."""
+    return f"{SITE}{lang}/{'' if slug == 'index.html' else slug}"
+
+
+def tete(lang: str, slug: str, titre: str, plus: str = "") -> str:
+    t = T[lang]
+    rtl = ' dir="rtl"' if lang == "ar" else ""
+    autres = "\n".join(
+        f'<link rel="alternate" hreflang="{l}" href="{adresse(l, slug)}">' for l in LANGS
+    )
+    defaut = SITE if slug == "index.html" else adresse("en", slug)
+    return f"""<!doctype html>
+<html lang="{lang}"{rtl}>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{titre}</title>
+<meta name="description" content="{t['home_desc']}">
+<link rel="canonical" href="{adresse(lang, slug)}">
+{autres}
+<link rel="alternate" hreflang="x-default" href="{defaut}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Illiyun">
+<meta property="og:title" content="{titre}">
+<meta property="og:description" content="{t['home_desc']}">
+<meta property="og:url" content="{adresse(lang, slug)}">
+<meta property="og:image" content="{SITE}assets/partage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="{version('style.css')}">
+{plus}</head>"""
+
+
+# Repères des titres, les mêmes dans toutes les langues (« privacy.html#vos-droits »).
+REPERES = {
+    "privacy.html": [
+        "en-bref", "sans-compte", "avec-un-compte", "consentement-et-transferts",
+        "vos-droits", "responsable", "ce-site", "changements",
+    ],
+    "delete-account.html": ["depuis-l-application", "sans-l-application", "sur-votre-telephone"],
+}
+
+
+def page(lang: str, slug: str, title: str, body: str) -> str:
+    """Page de texte : titre (et date) dans le bandeau de ciel, sommaire des
+    pages longues, puis le texte tel quel."""
+    titre = re.match(
+        r'\s*(<h1 class="page-title">.*?</h1>(?:\s*<p class="updated">.*?</p>)?)\s*', body, re.S
+    )
+    texte = body[titre.end() :].strip()
+    reperes = iter(REPERES.get(slug, []))
+    sommaire = []
+
+    def reperer(m: re.Match) -> str:
+        ident = next(reperes)
+        sommaire.append(f'<li><a href="#{ident}">{m[1]}</a></li>')
+        return f'<h2 id="{ident}">{m[1]}</h2>'
+
+    if slug in REPERES:
+        texte = re.sub(r"<h2>(.*?)</h2>", reperer, texte, flags=re.S)
+        if next(reperes, None):
+            raise SystemExit(f"{lang}/{slug} : un titre manque (REPERES)")
+    nav = ""
+    if len(sommaire) > 3:
+        liens = "\n".join(sommaire)
+        nav = f"""<nav class="sommaire" aria-label="{SOMMAIRE[lang]}">
+<ul>
+{liens}
+</ul>
+</nav>
+"""
+    couleurs = """<meta name="theme-color" content="#303666">
+<meta name="theme-color" content="#071021" media="(prefers-color-scheme: dark)">
+"""
+    return f"""{tete(lang, slug, f"{title} — Illiyun", couleurs)}
+<body>
+<a class="passer" href="#contenu">{PASSER[lang]}</a>
+<div class="bandeau">
+{entete(lang, slug)}
+<div class="titre-page">
+{titre[1]}
 </div>
-</footer>
-{'<script src="../assets/flow.js" defer></script>' if hero else ''}
+</div>
+<main id="contenu">
+<div class="texte">
+{nav}{texte}
+</div>
+</main>
+{pied(lang)}
 </body>
 </html>
 """
 
 
 def home(lang: str) -> str:
-    h = HOME[lang]
-    t = T[lang]
-    links = [
-        f'<a href="{url}" style="color:inherit">{label}</a>'
-        for url, label in ((APP_STORE_URL, h["appstore"]), (PLAY_URL, h["play"]))
-        if url
-    ]
-    cta = (
-        f'<p class="status">{" · ".join(links)}</p>'
-        if links
-        else f'<p class="status">{h["status"]}</p>'
-    )
-    hero = f"""<section class="hero">
-<div class="wrap">
-<img class="hero-logo" src="../assets/logo.png" alt="" width="180" height="180">
-<p class="verse" lang="ar">{verse_html()}</p>
-<p class="verse-ref">{t['verse_ref']}</p>
-<h1>{h['h1']}</h1>
-<p class="lead">{h['lead']}</p>
-{cta}
-</div>
-</section>"""
-    return page(lang, "index.html", h["h1"], h["body"], hero)
+    fiche = {
+        "@context": "https://schema.org",
+        "@type": "MobileApplication",
+        "name": "Illiyun",
+        "alternateName": "عِلِّيُّون",
+        "description": T[lang]["home_desc"],
+        "operatingSystem": "iOS, Android" if PLAY_URL else "iOS",
+        "applicationCategory": "ReferenceApplication",
+        "url": adresse(lang, "index.html"),
+        "image": f"{SITE}assets/apple-touch-icon.png",
+        "installUrl": APP_STORE_URL,
+        "inLanguage": LANGS,
+        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"},
+    }
+    plus = f"""<meta name="theme-color" content="#0b274b">
+<link rel="preload" href="../assets/fonts/UthmanicHafs.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{version('accueil.css')}">
+<noscript><style>.ciel {{ background: url("../assets/ciel/night-l.jpg") 50% 60% / cover; }} .demo, .legende {{ display: none; }} .mondial {{ opacity: 1; }}</style></noscript>
+<script src="{version('heures.js')}" defer></script>
+<script src="{version('accueil.js')}" defer></script>
+<script type="application/ld+json">{json.dumps(fiche, ensure_ascii=False, separators=(",", ":"))}</script>
+"""
+    return f"""{tete(lang, "index.html", accueil.TEXTES[lang]['titre'], plus)}
+<body class="accueil">
+<a class="passer" href="#contenu">{PASSER[lang]}</a>
+{entete(lang, "index.html", accueil.prochaine(lang))}
+{accueil.corps(lang, CONTACT_EMAIL, APP_STORE_URL, PLAY_URL)}
+{pied(lang, accueil.pause(lang), " " + accueil.TEXTES[lang]["credits"])}
+</body>
+</html>
+"""
 
 
 def root_index() -> str:
-    links = " ".join(
-        f'<a href="{l}/" lang="{l}">{LANG_NAMES[l]}</a>' for l in LANGS
+    links = "\n".join(
+        f'<li><a href="{l}/" lang="{l}" hreflang="{l}">{LANG_NAMES[l]}</a></li>' for l in LANGS
     )
     return f"""<!doctype html>
 <html lang="fr">
@@ -1406,6 +1227,13 @@ def root_index() -> str:
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Illiyun — عِلِّيُّون</title>
+<meta name="description" content="{T['en']['home_desc']}">
+<link rel="canonical" href="{SITE}">
+<meta property="og:title" content="Illiyun — عِلِّيُّون">
+<meta property="og:description" content="{T['en']['home_desc']}">
+<meta property="og:image" content="{SITE}assets/partage.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0a1330">
 <meta http-equiv="refresh" content="2; url=fr/">
 <script>
 // Langue du navigateur : une des langues du site, sinon français.
@@ -1415,10 +1243,16 @@ def root_index() -> str:
   location.replace((ok.indexOf(l) >= 0 ? l : "fr") + "/");
 }})();
 </script>
-<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/favicon.png" type="image/png">
+<link rel="stylesheet" href="{version('style.css').removeprefix('../')}">
 </head>
-<body>
-<main><div class="wrap"><p>{links}</p></div></main>
+<body class="choix-langue">
+<main>
+<img src="assets/calligraphie.webp" alt="Illiyun" width="240" height="169">
+<ul>
+{links}
+</ul>
+</main>
 </body>
 </html>
 """

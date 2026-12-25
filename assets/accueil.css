@@ -1,0 +1,1475 @@
+/* Illiyun — accueil du site : le ciel de l'app, du Fajr à l'Isha. */
+
+.accueil {
+  /* Petits textes posés à même le ciel. */
+  --ombre: 0 0 2px rgb(4 10 26 / 0.55), 0 1px 9px rgb(4 10 26 / 0.65), 0 0 22px rgb(4 10 26 / 0.5);
+  background: #0a1330;
+  color: #fff;
+  overflow-x: hidden;
+}
+
+/* ── Le ciel, derrière toute la page ── */
+
+.ciel {
+  position: fixed;
+  inset: 0;
+  height: 100lvh;
+  overflow: hidden;
+  background: #0a1330;
+}
+
+.couche {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+}
+
+.couche img,
+.couche video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 100%;
+}
+
+.couche video {
+  opacity: 0;
+  transition: opacity 900ms linear;
+}
+
+.couche video.prete {
+  opacity: 1;
+}
+
+.voile {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  opacity: 0;
+  background: rgb(8 14 34);
+}
+
+/* Le haut du ciel, un peu plus profond derrière l'en-tête et les noms des
+   prières ; l'horizon garde sa lumière. */
+.voile-haut {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  opacity: 0;
+  background: linear-gradient(currentColor 39%, transparent 57%);
+}
+
+/* Tasbīḥ : les nuages prennent un instant la couleur du dhikr. */
+.teinte {
+  position: absolute;
+  z-index: 3;
+  inset: 55% 0 0;
+  opacity: 0;
+  background: linear-gradient(transparent, currentColor);
+  mask-image: linear-gradient(rgb(0 0 0 / 0.42), rgb(0 0 0 / 0.42));
+  transition: opacity 1400ms ease-out, color 900ms linear;
+}
+
+/* Sous l'horizon, à l'ouverture : les nuages s'assombrissent pour le titre
+   (texte blanc ≥ 4,5:1, même sur un nuage de midi). */
+.voile-bas {
+  --c: 6 13 30;
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  background: linear-gradient(
+    rgb(var(--c) / 0) 52%,
+    rgb(var(--c) / 0.42) 63%,
+    rgb(var(--c) / 0.7) 80%,
+    rgb(var(--c) / 0.78)
+  );
+}
+
+@media (min-aspect-ratio: 9/10) {
+  .voile-haut {
+    background: linear-gradient(currentColor 46%, transparent 66%);
+  }
+  .voile-bas {
+    background: linear-gradient(
+      rgb(var(--c) / 0) 63%,
+      rgb(var(--c) / 0.4) 72%,
+      rgb(var(--c) / 0.66) 84%,
+      rgb(var(--c) / 0.76)
+    );
+  }
+}
+
+[data-ciel="fajr"] .voile-bas {
+  --c: 32 28 72;
+}
+
+[data-ciel="day"] .voile-bas {
+  --c: 2 46 92;
+}
+
+[data-ciel="asr"] .voile-bas {
+  --c: 52 42 38;
+}
+
+[data-ciel="maghrib"] .voile-bas {
+  --c: 30 18 56;
+}
+
+.accueil .haut {
+  position: absolute;
+  inset: 0 0 auto;
+}
+
+.accueil main,
+.accueil .pied {
+  position: relative;
+}
+
+.prochaine {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  margin: 0;
+  font-size: 1rem;
+}
+
+.accueil .haut {
+  text-shadow: var(--ombre);
+}
+
+.accueil .langues ul {
+  text-shadow: none;
+}
+
+.prochaine[hidden] {
+  display: block;
+  visibility: hidden;
+}
+
+.prochaine svg {
+  width: 1.35rem;
+  height: 1.35rem;
+}
+
+/* ── Ouverture : l'accueil de l'app ── */
+
+.ouverture {
+  display: grid;
+  grid-template: auto auto minmax(0, 1fr) auto / minmax(0, 1fr);
+  justify-items: center;
+  min-height: 100svh;
+  padding: 0.8rem var(--marge) clamp(1.25rem, 4svh, 3rem);
+  text-align: center;
+}
+
+.enseigne {
+  margin: 0;
+}
+
+.enseigne img {
+  width: clamp(7.75rem, 19svh, 12.5rem);
+  height: auto;
+  margin: 0 auto;
+  filter: drop-shadow(0 2px 14px rgb(4 10 26 / 0.45));
+}
+
+.enseigne span {
+  display: block;
+  margin-top: 0.3rem;
+  font: 700 0.9rem/1 var(--app);
+  letter-spacing: 0.14em;
+  text-indent: 0.14em;
+  text-shadow: 0 1px 8px rgb(4 10 26 / 0.5);
+}
+
+.mondial {
+  width: 100%;
+  margin-top: clamp(0.6rem, 2.6svh, 1.75rem);
+  opacity: 0;
+  transition: opacity 700ms ease-out;
+}
+
+.mondial.vivant {
+  opacity: 1;
+}
+
+.sourate {
+  height: 1.6rem;
+  margin: 0 auto;
+  overflow: visible;
+  fill: #fff;
+  opacity: 0.92;
+  filter: drop-shadow(0 1px 6px rgb(4 10 26 / 0.6));
+}
+
+.mots {
+  display: grid;
+  place-content: center;
+  height: 1.8em;
+  margin: 0;
+  font-family: var(--coran);
+  font-size: clamp(2.9rem, 6.4vw, 5rem);
+  line-height: 1.9;
+  white-space: nowrap;
+  text-shadow: 0 1px 2px rgb(4 10 26 / 0.55), 0 0 0.5em rgb(4 10 26 / 0.45);
+}
+
+/* Un morceau de verset tient sur une ligne : sa taille s'ajuste, pas la
+   hauteur du cadre. */
+.ligne {
+  display: flex;
+  align-items: center;
+  gap: 0.24em;
+}
+
+/* Les lettres qui débordent d'un mot restent dans son calque. */
+.ligne span {
+  margin: 0 -0.12em;
+  padding: 0 0.12em;
+}
+
+.mots .rosace {
+  font-size: 0.8em;
+}
+
+.legende {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.4;
+  text-shadow: var(--ombre);
+}
+
+.accroche {
+  grid-row: 4;
+}
+
+.accroche p {
+  margin: 0;
+}
+
+.accroche h1 {
+  margin: 0 0 1.1rem;
+  font-size: clamp(2.6rem, 11.4vw, 5.1rem);
+  line-height: 0.98;
+  letter-spacing: -0.015em;
+  text-shadow: 0 2px 22px rgb(4 10 26 / 0.45);
+}
+
+:lang(ar) .accroche h1 {
+  letter-spacing: 0;
+  line-height: 1.3;
+  font-size: clamp(2.2rem, 9.4vw, 4.4rem);
+}
+
+.bouton {
+  display: inline-block;
+  padding: 0.95rem 1.7rem;
+  border-radius: 999px;
+  background: var(--ivoire);
+  color: var(--malachite-profond);
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.3;
+  text-decoration: none;
+}
+
+.bouton:hover {
+  background: #fff;
+}
+
+.boutons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.accroche .boutons {
+  justify-content: center;
+}
+
+.mention span {
+  display: inline-block;
+}
+
+.accroche .mention {
+  margin-top: 0.75rem;
+  font-size: 1rem;
+  line-height: 1.45;
+  text-shadow: var(--ombre);
+}
+
+.declaration {
+  display: grid;
+  align-content: center;
+  max-width: 21em;
+  min-height: 85svh;
+  margin: 0 auto;
+  padding: 0 var(--marge);
+  box-sizing: content-box;
+  font-family: var(--affiche);
+  font-size: clamp(2rem, 7.6vw, 3.6rem);
+  font-weight: 600;
+  line-height: 1.12;
+  text-align: center;
+  text-wrap: balance;
+  text-shadow: 0 2px 22px rgb(4 10 26 / 0.55);
+}
+
+:lang(ar) .declaration {
+  line-height: 1.6;
+}
+
+/* Téléphone couché : l'ouverture tient quand même dans l'écran. */
+@media (max-height: 30rem) and (min-aspect-ratio: 9/10) {
+  .ouverture {
+    padding-block: 0.5rem 0.75rem;
+  }
+  .enseigne img {
+    width: 5.5rem;
+  }
+  .sourate {
+    height: 1.25rem;
+  }
+  .mondial {
+    margin-top: 0.4rem;
+  }
+  .mots {
+    font-size: 2.2rem;
+  }
+  .accroche h1,
+  :lang(ar) .accroche h1 {
+    margin-bottom: 0.6rem;
+    font-size: 2.2rem;
+  }
+  .accroche .bouton {
+    padding-block: 0.6rem;
+  }
+  .accroche .mention {
+    margin-top: 0.4rem;
+  }
+}
+
+/* ── Une prière, un ciel, une fonction ── */
+
+.heure {
+  padding-top: 6svh;
+}
+
+.passage {
+  height: 92svh;
+}
+
+/* Le nom de la prière monte, s'arrête au-dessus de l'horizon (ZENITH dans
+   accueil.js) et y reste jusqu'à l'arrivée du texte. */
+.nom-priere {
+  position: sticky;
+  top: 17svh;
+  padding-bottom: 7svh;
+  text-align: center;
+}
+
+.nom-priere p {
+  margin: 0;
+}
+
+.priere {
+  font-family: var(--affiche);
+  font-size: clamp(4.5rem, 21vw, 11rem);
+  font-weight: 600;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  text-shadow: 0 2px 26px rgb(4 10 26 / 0.5);
+}
+
+:lang(ar) .priere {
+  letter-spacing: 0;
+  line-height: 1.4;
+}
+
+.horaire {
+  min-height: 1.6em;
+  font-size: clamp(1.15rem, 2.4vw, 1.5rem);
+  text-shadow: var(--ombre);
+}
+
+.scene {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2.25rem;
+  max-width: 76rem;
+  margin: 0 auto;
+  padding: 0 var(--marge);
+}
+
+.propos h2 {
+  margin: 0 0 0.9rem;
+  font-size: clamp(2.35rem, 9vw, 4rem);
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+}
+
+:lang(ar) .propos h2 {
+  letter-spacing: 0;
+  line-height: 1.4;
+}
+
+.propos p {
+  margin: 0;
+  max-width: 34rem;
+  font-size: clamp(1.15rem, 1.6vw, 1.3rem);
+  line-height: 1.6;
+}
+
+@media (min-width: 60rem) {
+  .scene {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 27rem);
+    align-items: center;
+    gap: clamp(3rem, 7vw, 7rem);
+    min-height: 100svh;
+  }
+}
+
+/* Les démonstrations se préparent à l'approche (accueil.js) : leur place est
+   déjà gardée, la page ne bouge pas sous le doigt. */
+@media (max-width: 59.99rem) {
+  .scene {
+    max-width: calc(32rem + 2 * var(--marge));
+  }
+  [data-demo="lire"] {
+    min-height: 47.5rem;
+  }
+  [data-demo="ecouter"] {
+    min-height: 37.25rem;
+  }
+  [data-demo="memoriser"] {
+    min-height: 39rem;
+  }
+  [data-demo="comprendre"] {
+    min-height: 35.5rem;
+  }
+  [data-demo="ensemble"] {
+    min-height: 38rem;
+  }
+}
+
+/* ── Lire : une page de l'app, dans ses thèmes ── */
+
+.mushaf {
+  overflow: hidden;
+  border-radius: 26px;
+  background: var(--page);
+  color: var(--mot);
+  box-shadow: 0 30px 70px rgb(4 10 26 / 0.38);
+  transition: background-color 400ms ease-out;
+}
+
+.page {
+  position: relative;
+  margin: 10px 10px 0;
+  padding: 20px 14px 22px;
+}
+
+.cadre {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.cadre path,
+.cadre rect,
+.cadre circle {
+  fill: none;
+  stroke-width: 1.3;
+}
+
+.cadre .liseré {
+  stroke: var(--page);
+  stroke-width: 2.8;
+}
+
+.cadre .fil {
+  stroke: var(--fil);
+}
+
+.cadre .or,
+.cadre .filet,
+.cadre .plein {
+  stroke: var(--or);
+}
+
+.cadre .filet {
+  stroke-width: 1.5;
+}
+
+.cadre .fin,
+.cadre .plein {
+  stroke-width: 1;
+}
+
+.cadre .plein {
+  fill: var(--page);
+}
+
+.cadre .etoile {
+  stroke: var(--or);
+  stroke-width: 0.8;
+}
+
+.cadre .point {
+  fill: var(--fil);
+}
+
+.feuille {
+  container-type: inline-size;
+  aspect-ratio: 345 / 470;
+  display: flex;
+  flex-direction: column;
+}
+
+.banniere {
+  flex: none;
+  width: 100%;
+  margin-bottom: 0.4rem;
+}
+
+.banniere .bande {
+  fill: var(--bande);
+}
+
+.banniere .motif {
+  fill: var(--motif);
+}
+
+.banniere .or {
+  fill: var(--or);
+}
+
+.banniere .nom {
+  fill: var(--mot);
+}
+
+.lignes.hafs {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  visibility: hidden;
+  font: 400 7.8cqw / 1 "QCF page 1";
+}
+
+.lignes.hafs.prete {
+  visibility: visible;
+}
+
+.lignes.hafs p {
+  display: flex;
+  justify-content: center;
+  margin: 0;
+}
+
+.lignes.hafs button {
+  padding: 0.24em 0.06em;
+  border: 0;
+  border-radius: 0.3em;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+}
+
+.lignes.hafs .rosace {
+  padding: 0.24em 0.06em;
+  color: var(--rosace);
+}
+
+.lignes.hafs button[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--choisi) 20%, transparent);
+  color: var(--choisi);
+}
+
+svg.warsh {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  padding: 0.75rem 0.25rem 0.25rem;
+  fill: var(--mot);
+}
+
+.warsh .decor {
+  color: var(--or);
+}
+
+.warsh .m {
+  cursor: pointer;
+  outline-offset: 0;
+}
+
+.warsh .m rect {
+  fill: transparent;
+}
+
+.warsh .m[aria-pressed="true"] {
+  fill: var(--choisi);
+}
+
+.warsh .m[aria-pressed="true"] rect {
+  fill: color-mix(in srgb, var(--choisi) 20%, transparent);
+}
+
+.sens {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.15rem 1rem;
+  align-items: center;
+  min-height: 8.6rem;
+  padding: 0.6rem 1.35rem 1.3rem;
+  font-family: var(--app);
+}
+
+.sens p {
+  margin: 0;
+}
+
+.sens .mot {
+  color: var(--choisi);
+  font-family: var(--coran);
+  font-size: 2.35rem;
+  line-height: 1.75;
+}
+
+.mot-warsh {
+  width: auto;
+  height: 3.6rem;
+  fill: var(--choisi);
+}
+
+.sens .trad {
+  font-size: 1.1rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.sens .racine {
+  grid-column: 1 / -1;
+  color: var(--doux);
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+.sens .racine span {
+  color: var(--or);
+  font-family: "Scheherazade New", serif;
+  font-size: 1.25em;
+  line-height: 1;
+}
+
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.1rem 1.5rem;
+  margin-top: 1.25rem;
+  font-family: var(--app);
+}
+
+.bascule {
+  display: inline-flex;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgb(8 26 20 / 0.62);
+  border: 1px solid rgb(255 255 255 / 0.28);
+}
+
+.bascule button {
+  min-width: 5.2rem;
+  min-height: 2.5rem;
+  padding: 0 1rem;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.bascule button[aria-pressed="true"] {
+  background: var(--malachite);
+}
+
+.choix-theme p {
+  margin: 0 0 0.5rem;
+  font-size: 1rem;
+  line-height: 1.3;
+}
+
+.nom-theme {
+  font-weight: 600;
+}
+
+.themes {
+  display: grid;
+  grid-template-columns: repeat(7, 2.5rem);
+  gap: 0.45rem;
+}
+
+.themes button {
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: 2px solid rgb(255 255 255 / 0.5);
+  border-radius: 50%;
+  background: conic-gradient(var(--b) 0 25%, var(--a) 0 75%, var(--c) 0);
+  cursor: pointer;
+}
+
+.themes button[aria-pressed="true"] {
+  border-color: #fff;
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+/* ── Écrans de l'app (thème Illiyun) ── */
+
+.surface {
+  border-radius: 26px;
+  background: linear-gradient(#17322a, #101c19 34%);
+  color: #f5f1e8;
+  font-family: var(--app);
+  box-shadow: 0 30px 70px rgb(4 10 26 / 0.38);
+}
+
+.surface p {
+  margin: 0;
+}
+
+.legende-demo {
+  margin: 1rem 0 0;
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+/* Écouter */
+
+.lecteur {
+  padding: 1.9rem 1.35rem 1.35rem;
+  text-align: center;
+}
+
+.disque {
+  position: relative;
+  width: min(62%, 14.5rem);
+  margin: 0 auto;
+  aspect-ratio: 1;
+}
+
+.disque > svg:first-child {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.disque circle {
+  fill: #082e29;
+  stroke: #16443b;
+  stroke-width: 4;
+}
+
+.disque .arc {
+  fill: none;
+  stroke: #12a184;
+  stroke-linecap: round;
+  transform: rotate(-90deg);
+  transform-origin: 50% 50%;
+}
+
+.disque .nom {
+  position: absolute;
+  inset: 0;
+  width: 66%;
+  margin: auto;
+  fill: #f5f1e8;
+}
+
+.surface .compte {
+  margin-top: 1.15rem;
+  color: #a9b8b2;
+  font-size: 1rem;
+}
+
+.lecteur .verset {
+  min-height: 7.4rem;
+  font-family: var(--coran);
+  font-size: clamp(1.65rem, 7vw, 2rem);
+  line-height: 1.85;
+}
+
+.lecteur .verset.warsh {
+  font-family: "Uthmanic Warsh", "Noto Naskh Arabic", serif;
+}
+
+.lecteur .verset span {
+  transition: color 180ms linear;
+}
+
+.lecteur .verset .dit {
+  color: #5fb89a;
+}
+
+.onde {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 2.6rem;
+  margin: 0 0.25rem 1.35rem;
+}
+
+.onde i {
+  flex: 1;
+  height: calc(var(--h, 0.1) * 100%);
+  border-radius: 2px;
+  background: #3c5049;
+}
+
+.onde .passee {
+  background: #12a184;
+}
+
+.voix {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.voix button {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.35rem;
+  min-height: 5.6rem;
+  padding: 0.7rem 0.25rem;
+  border: 1px solid #16443b;
+  border-radius: 16px;
+  background: #082e29;
+  line-height: 1.25;
+  cursor: pointer;
+}
+
+.voix button[aria-pressed="true"] {
+  background: #16443b;
+  border-color: #5fb89a;
+}
+
+.nom-voix {
+  font-size: clamp(0.85rem, 3.7vw, 0.95rem);
+  font-weight: 600;
+  text-wrap: balance;
+}
+
+.riwaya-voix {
+  color: #a9b8b2;
+  font-size: 0.95rem;
+}
+
+/* Mémoriser */
+
+.hifz {
+  padding: 0.5rem 1.25rem 1.35rem;
+  text-align: center;
+}
+
+.anneau {
+  position: relative;
+  width: min(100%, 20.5rem);
+  margin: 0 auto;
+  aspect-ratio: 1;
+}
+
+.anneau canvas {
+  width: 100%;
+  height: 100%;
+}
+
+.surface .centre {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  gap: 0.1rem;
+}
+
+.pct {
+  font-size: 2.5rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.15;
+}
+
+.sous {
+  font-size: 1rem;
+}
+
+.versets {
+  margin: -0.5rem 0 1rem;
+}
+
+.versets p {
+  min-height: 3.6rem;
+  font-family: var(--coran);
+  font-size: clamp(1.65rem, 7.2vw, 2rem);
+  line-height: 1.8;
+  white-space: nowrap;
+}
+
+.versets button {
+  padding: 0 0.1em;
+  border: 0;
+  border-radius: 0.3em;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  transition: opacity 350ms ease-out, color 250ms ease-out;
+}
+
+.versets .cache {
+  opacity: 0;
+}
+
+.versets .cache:focus-visible {
+  opacity: 1;
+  color: transparent;
+}
+
+.versets .su {
+  color: #7be0a8;
+}
+
+.versets .dur {
+  color: #f08a7e;
+}
+
+.versets .rosace {
+  color: #dcc07e;
+  font-size: 0.85em;
+}
+
+.complet .versets .su {
+  color: #f2cf73;
+}
+
+.actions-hifz {
+  display: flex;
+  justify-content: center;
+  gap: 0.55rem;
+}
+
+.actions-hifz button {
+  white-space: nowrap;
+  min-height: 2.9rem;
+  padding: 0 1.15rem;
+  border: 1px solid #2d5a4e;
+  border-radius: 999px;
+  background: none;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.actions-hifz .icone {
+  flex: none;
+  width: 2.9rem;
+  padding: 0;
+}
+
+.icone svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0 auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.actions-hifz .plein {
+  border-color: var(--malachite);
+  background: var(--malachite);
+}
+
+.actions-hifz button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+/* Comprendre : une constellation, sans cadre, dans le ciel */
+
+.racines {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+  font-family: var(--app);
+}
+
+.racines button {
+  display: grid;
+  gap: 0.1rem;
+  justify-items: center;
+  padding: 0.45rem 0.4rem 0.6rem;
+  border: 1px solid rgb(255 255 255 / 0.32);
+  border-radius: 18px;
+  background: rgb(8 14 34 / 0.38);
+  font-size: 1rem;
+  line-height: 1.25;
+  cursor: pointer;
+}
+
+.racines button[aria-pressed="true"] {
+  border-color: var(--vanille);
+  background: rgb(230 215 174 / 0.2);
+}
+
+.racines span:first-child {
+  font-family: "Scheherazade New", serif;
+  font-size: 1.6rem;
+  line-height: 1.35;
+}
+
+.constellation {
+  position: relative;
+  height: clamp(23rem, 104vw, 28rem);
+  margin: 0.5rem 0;
+}
+
+.fils {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.fils path {
+  fill: none;
+  stroke: var(--vanille);
+  stroke-width: 1.1;
+  stroke-opacity: 0.6;
+  stroke-linecap: round;
+}
+
+.fils circle {
+  fill: #fffbe9;
+  filter: drop-shadow(0 0 5px #ffe9a8);
+}
+
+.noyau {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-content: center;
+  width: 92px;
+  height: 92px;
+  padding: 0 0 0.35rem;
+  transform: translate(-50%, -50%);
+  border: 1.5px solid var(--vanille);
+  border-radius: 50%;
+  background: rgb(10 12 34 / 0.55);
+  color: var(--vanille);
+  font: 700 1.75rem/1 "Scheherazade New", serif;
+  white-space: nowrap;
+  box-shadow: 0 0 34px rgb(255 226 150 / 0.28);
+  cursor: pointer;
+}
+
+.astre {
+  position: absolute;
+  top: 0;
+  left: 0;
+  min-width: 3rem;
+  padding: 0 0.6rem;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  font-family: var(--coran);
+  font-size: clamp(1.65rem, 7vw, 1.95rem);
+  line-height: 1.75;
+  white-space: nowrap;
+  text-shadow: 0 0 14px rgb(8 10 30 / 0.8);
+  cursor: pointer;
+}
+
+.astre[aria-pressed="true"] {
+  background: rgb(230 215 174 / 0.92);
+  color: #1c1636;
+  text-shadow: none;
+}
+
+.fiche {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1.1rem;
+  align-items: center;
+  min-height: 6.5rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid rgb(230 215 174 / 0.45);
+}
+
+.fiche p {
+  margin: 0;
+}
+
+.fiche .mot {
+  color: var(--vanille);
+  font-family: var(--coran);
+  font-size: 2.3rem;
+  line-height: 1.6;
+}
+
+.fiche .trad {
+  font-size: 1.125rem;
+  line-height: 1.45;
+}
+
+.fiche .compte {
+  margin-top: 0.15rem;
+  font-size: 1rem;
+  opacity: 0.85;
+}
+
+/* Réciter ensemble : tasbīḥ */
+
+.tasbih {
+  position: relative;
+}
+
+.pensees {
+  height: clamp(17rem, 46svh, 26rem);
+}
+
+.pensee {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0.3rem 0.95rem 0.45rem 0.5rem;
+  transform: translate(-50%, -50%);
+  border: 1px solid rgb(255 255 255 / 0.35);
+  border-radius: 16px;
+  background: linear-gradient(rgba(var(--c), 0.82), rgba(var(--c), 0.98));
+  font: 700 1.55rem/1.5 "Scheherazade New", serif;
+  white-space: nowrap;
+  box-shadow: 0 10px 28px rgb(2 6 18 / 0.45);
+  pointer-events: none;
+}
+
+.pensee b {
+  min-width: 1.7rem;
+  padding: 0 0.4rem;
+  border-radius: 999px;
+  background: rgb(8 20 30 / 0.6);
+  font: 700 0.95rem/1.7rem var(--app);
+  text-align: center;
+}
+
+.pensee.doree {
+  border-color: #e3c26b;
+  color: #ffe9b0;
+}
+
+.dhikr {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem;
+}
+
+.dhikr button {
+  position: relative;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  min-height: 4.4rem;
+  padding: 0.25rem 0.5rem 0.5rem;
+  border: 1px solid rgb(255 255 255 / 0.3);
+  border-radius: 18px;
+  background: rgb(8 20 30 / 0.55);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.dhikr button:active {
+  background: rgb(8 20 30 / 0.8);
+}
+
+.dhikr button:last-child {
+  grid-column: 1 / -1;
+}
+
+.dhikr .ar {
+  font: 700 1.5rem/1.45 "Scheherazade New", serif;
+}
+
+.dhikr .lat {
+  font: 500 0.95rem/1.25 var(--app);
+}
+
+.dhikr .total {
+  position: absolute;
+  inset-block-start: -0.45rem;
+  inset-inline-end: 0.6rem;
+  min-width: 1.6rem;
+  padding: 0 0.4rem;
+  border-radius: 999px;
+  background: #e9eef6;
+  color: #0c1830;
+  font: 700 0.9rem/1.6rem var(--app);
+  text-align: center;
+}
+
+.dhikr .total:empty {
+  display: none;
+}
+
+.dhikr .total.dore {
+  background: #e3c26b;
+}
+
+/* ── L'aube revient, puis la page se pose ── */
+
+.aube {
+  height: 95svh;
+}
+
+.sol {
+  position: relative;
+  padding-bottom: clamp(3.5rem, 9vw, 6.5rem);
+  background: linear-gradient(transparent, var(--ivoire) 24rem);
+  color: var(--encre);
+}
+
+.sol > * {
+  max-width: 60rem;
+  margin-inline: auto;
+  padding-inline: var(--marge);
+}
+
+.origine {
+  padding-top: 25rem;
+  text-align: center;
+}
+
+.origine .verset {
+  margin: 0 auto;
+  max-width: 14em;
+  color: var(--malachite-profond);
+  font-family: var(--coran);
+  font-size: clamp(1.5rem, 7.5vw, 3.3rem);
+  line-height: 1.95;
+}
+
+.origine .v {
+  display: inline-block;
+}
+
+.origine .fin {
+  white-space: nowrap;
+}
+
+.origine .rosace {
+  color: #a1833c;
+}
+
+.origine .sens-verset {
+  max-width: 30rem;
+  margin: 1.1rem auto 0;
+  font-size: 1.25rem;
+  line-height: 1.5;
+  text-wrap: balance;
+}
+
+.origine .reference {
+  margin: 0.6rem 0 0;
+  color: #566560;
+  font-size: 1rem;
+}
+
+.sol h2 {
+  margin: 0 0 0.9rem;
+  color: var(--malachite-profond);
+  font-size: clamp(2.35rem, 8vw, 3.7rem);
+}
+
+.sol a:not(.bouton) {
+  color: var(--malachite);
+}
+
+.promesse {
+  padding-top: clamp(4rem, 11vw, 7rem);
+}
+
+.promesse h2 span {
+  display: inline-block;
+}
+
+.promesse p {
+  max-width: 36rem;
+  margin: 0 0 1rem;
+  font-size: clamp(1.15rem, 1.6vw, 1.3rem);
+}
+
+.aussi {
+  display: grid;
+  gap: 0 3.5rem;
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.aussi li {
+  padding: 0.95rem 0;
+  border-top: 1px solid #ddd3bc;
+}
+
+.installer {
+  display: grid;
+  gap: 2rem;
+  align-items: center;
+  padding-top: clamp(4rem, 11vw, 7rem);
+}
+
+.sol .bouton {
+  background: var(--malachite-profond);
+  color: var(--ivoire);
+}
+
+.sol .bouton:hover {
+  background: var(--malachite);
+}
+
+.installer p {
+  margin: 0 0 0.9rem;
+}
+
+.installer figure {
+  display: none;
+  margin: 0;
+  font-size: 1rem;
+  text-align: center;
+}
+
+.installer figure img {
+  width: 11rem;
+  margin: 0 auto 0.7rem;
+}
+
+.accueil .pied {
+  background: var(--ivoire);
+  color: #566560;
+  --lien: var(--malachite);
+  --filet: #ddd3bc;
+}
+
+@media (min-width: 60rem) {
+  .aussi {
+    grid-template-columns: 1fr 1fr;
+  }
+  .installer {
+    grid-template-columns: 1fr auto;
+  }
+  .installer figure {
+    display: block;
+  }
+  /* Lire : les réglages passent sous le texte, la page garde sa colonne. */
+  #lire .scene {
+    grid-template-rows: 1fr 1fr;
+    row-gap: 2.25rem;
+  }
+  #lire .demo {
+    display: contents;
+  }
+  #lire .propos {
+    align-self: end;
+  }
+  #lire .options {
+    grid-area: 2 / 1;
+    align-self: start;
+    justify-content: start;
+    gap: 1.25rem 3rem;
+    margin: 0;
+  }
+  #lire .mushaf {
+    grid-area: 1 / 2 / 3 / 3;
+    align-self: center;
+  }
+  .dhikr {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .dhikr button {
+    grid-column: span 2;
+  }
+  .dhikr button:nth-child(4),
+  .dhikr button:last-child {
+    grid-column: span 3;
+  }
+}
+
+@media print {
+  .accueil,
+  .accueil .sol {
+    background: none;
+    color: #000;
+    text-shadow: none;
+  }
+
+  .ciel,
+  .mondial,
+  .demo,
+  .aube,
+  .prochaine,
+  .enseigne span {
+    display: none;
+  }
+
+  .ouverture,
+  .declaration,
+  .passage,
+  .scene {
+    min-height: 0;
+    height: auto;
+  }
+
+  .nom-priere {
+    position: static;
+    opacity: 1 !important;
+  }
+
+  .accroche h1,
+  .priere {
+    font-size: 26pt;
+  }
+
+  .declaration,
+  .propos h2,
+  .sol h2 {
+    font-size: 18pt;
+  }
+
+  .accueil * {
+    text-shadow: none !important;
+  }
+
+  .accueil .bouton {
+    border: 1px solid #000;
+    color: #000;
+  }
+
+  .origine {
+    padding-top: 2rem;
+  }
+}

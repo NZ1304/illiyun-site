@@ -2,98 +2,182 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Illiyun, le Coran à lire et à comprendre</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Illiyun, le Coran de l'aube à la nuit</title>
 <meta name="description" content="Application gratuite et sans publicité pour lire, écouter, comprendre et mémoriser le Coran, en Hafs ou en Warsh.">
-<meta name="theme-color" content="#0b5d4b">
+<link rel="canonical" href="https://illiyun.app/fr/">
+<link rel="alternate" hreflang="fr" href="https://illiyun.app/fr/">
+<link rel="alternate" hreflang="ar" href="https://illiyun.app/ar/">
+<link rel="alternate" hreflang="en" href="https://illiyun.app/en/">
+<link rel="alternate" hreflang="es" href="https://illiyun.app/es/">
+<link rel="alternate" hreflang="it" href="https://illiyun.app/it/">
+<link rel="alternate" hreflang="x-default" href="https://illiyun.app/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Illiyun">
+<meta property="og:title" content="Illiyun, le Coran de l'aube à la nuit">
+<meta property="og:description" content="Application gratuite et sans publicité pour lire, écouter, comprendre et mémoriser le Coran, en Hafs ou en Warsh.">
+<meta property="og:url" content="https://illiyun.app/fr/">
+<meta property="og:image" content="https://illiyun.app/assets/partage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../assets/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
-<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/style.css?v=cdc6c1b1">
+<meta name="theme-color" content="#0b274b">
+<link rel="preload" href="../assets/fonts/UthmanicHafs.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/accueil.css?v=c2c12104">
+<noscript><style>.ciel { background: url("../assets/ciel/night-l.jpg") 50% 60% / cover; } .demo, .legende { display: none; } .mondial { opacity: 1; }</style></noscript>
+<script src="../assets/heures.js?v=73c8a8e1" defer></script>
+<script src="../assets/accueil.js?v=6baa9524" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"MobileApplication","name":"Illiyun","alternateName":"عِلِّيُّون","description":"Application gratuite et sans publicité pour lire, écouter, comprendre et mémoriser le Coran, en Hafs ou en Warsh.","operatingSystem":"iOS","applicationCategory":"ReferenceApplication","url":"https://illiyun.app/fr/","image":"https://illiyun.app/assets/apple-touch-icon.png","installUrl":"https://apps.apple.com/app/id6835255492","inLanguage":["fr","ar","en","es","it"],"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}}</script>
 </head>
-<body>
-<header class="top">
-<div class="wrap">
-<a class="brand" href="index.html"><img src="../assets/favicon.png" alt="" width="28" height="28">Illiyun</a>
-<ul class="langs">
-<li><a href="../fr/index.html" lang="fr" aria-current="true">Français</a></li>
-<li><a href="../ar/index.html" lang="ar">العربية</a></li>
-<li><a href="../en/index.html" lang="en">English</a></li>
-<li><a href="../es/index.html" lang="es">Español</a></li>
-<li><a href="../it/index.html" lang="it">Italiano</a></li>
+<body class="accueil">
+<a class="passer" href="#contenu">Aller au contenu</a>
+<header class="haut">
+<p class="prochaine" hidden><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h7v-2a2 2 0 1 1 4 0v2h7M4 21v-10M20 21v-10M4 16h3v-3h10v3h3M17 13a5 5 0 0 0 -10 0M21 10.5c0 -.329 -.077 -.653 -.224 -.947l-.776 -1.553l-.776 1.553a2.118 2.118 0 0 0 -.224 .947a.5 .5 0 0 0 .5 .5h1a.5 .5 0 0 0 .5 -.5M5 10.5c0 -.329 -.077 -.653 -.224 -.947l-.776 -1.553l-.776 1.553a2.118 2.118 0 0 0 -.224 .947a.5 .5 0 0 0 .5 .5h1a.5 .5 0 0 0 .5 -.5M12 2a2 2 0 1 0 2 2M12 6v2"/></svg><span class="invisible">Prochaine prière</span> <span class="quand"></span></p>
+<details class="langues">
+<summary>Français<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+<ul>
+<li><a href="../fr/index.html" lang="fr" hreflang="fr" aria-current="true">Français</a></li>
+<li><a href="../ar/index.html" lang="ar" hreflang="ar">العربية</a></li>
+<li><a href="../en/index.html" lang="en" hreflang="en">English</a></li>
+<li><a href="../es/index.html" lang="es" hreflang="es">Español</a></li>
+<li><a href="../it/index.html" lang="it" hreflang="it">Italiano</a></li>
 </ul>
-</div>
+</details>
 </header>
-<section class="hero">
-<div class="wrap">
-<img class="hero-logo" src="../assets/logo.png" alt="" width="180" height="180">
-<p class="verse" lang="ar"><span class="w">كـَلَّآ</span> <span class="w">إِنَّ</span> <span class="w">كِتَٰبَ</span> <span class="w">ٱلۡأَبۡرَارِ</span> <span class="w">لَفِي</span> <span class="w">عِلِّيِّينَ</span> <span class="w mark">١٨</span> <span class="w">وَمَآ</span> <span class="w">أَدۡرَىٰكَ</span> <span class="w">مَا</span> <span class="w">عِلِّيُّونَ</span> <span class="w mark">١٩</span></p>
-<p class="verse-ref">Sourate al-Muṭaffifīn, versets 18 et 19</p>
-<h1>Illiyun</h1>
-<p class="lead">Lire le Coran page par page, tel qu'il est imprimé, puis comprendre chaque verset et chaque mot.</p>
-<p class="status">Bientôt sur l'App Store et Google Play.</p>
+<div class="ciel" aria-hidden="true">
+<div class="couche" data-m="fajr"></div>
+<div class="couche" data-m="day"></div>
+<div class="couche" data-m="asr"></div>
+<div class="couche" data-m="maghrib"></div>
+<div class="couche" data-m="night"></div>
+<div class="voile"></div>
+<div class="voile-haut"></div>
+<div class="voile-bas"></div>
+</div>
+<main id="contenu">
+<section class="ouverture">
+<p class="enseigne"><img src="../assets/calligraphie.webp" alt="عِلِّيُّون" width="720" height="506"><span>ILLIYUN</span></p>
+<div class="mondial" id="mondial">
+<svg class="sourate" aria-hidden="true"></svg>
+<p class="mots" lang="ar" dir="rtl"><span class="ligne"><span>وَمَآ</span> <span>أَدۡرَىٰكَ</span> <span>مَا</span> <span>عِلِّيُّونَ</span> <span class="rosace">١٩</span></span></p>
+<p class="legende">En ce moment dans la récitation mondiale</p>
+</div>
+<div class="accroche">
+<h1>Le Coran, de l'aube à la nuit</h1>
+<p class="boutons"><a class="bouton" href="https://apps.apple.com/app/id6835255492">Télécharger dans l'App Store</a></p>
+<p class="mention"><span>Gratuit, sans publicité.</span> <span>Bientôt sur Google Play.</span></p>
 </div>
 </section>
-<main>
-<div class="wrap">
-
-<h2>Lire</h2>
-<p>Le mushaf de Médine en Hafs et le mushaf Warsh au pointage maghrébin, avec
-la mise en page exacte de chaque page. Touchez un mot pour ouvrir sa
-définition ; un appui long ouvre le verset, son tafsir et sa traduction.</p>
-<p>Pour le confort des yeux : zoom à deux doigts, apparence claire ou sombre,
-plusieurs thèmes, couleurs du tajwīd et mode daltonien. Les mots que vous avez
-mémorisés peuvent s'afficher en couleur sur la page.</p>
-
-<h2>Écouter</h2>
-<p>De grands récitateurs en Hafs et en Warsh, dont Omar Al-Qazabri, verset par
-verset ou en continu, avec le texte qui suit la voix mot à mot. Répétition d'un
-passage pour apprendre, vitesse réglable, minuterie d'arrêt, et
-téléchargement pour écouter sans connexion.</p>
-
-<h2>Comprendre</h2>
-<p>Pour chaque verset, des tafsirs et des traductions en arabe, français,
-anglais, espagnol et italien. Chaque mot mène à sa traduction mot à mot, à sa
-racine et au Lexique Illiyun, avec les autres mots de la même racine.</p>
-
-<h2>Mémoriser</h2>
-<p>Marquez chaque mot su ou difficile, masquez le texte pour vous tester,
-récitez de mémoire, et suivez votre progression sourate par sourate. Vos
-difficultés sont rassemblées pour y revenir.</p>
-
-<h2>Le ciel et la récitation mondiale</h2>
-<p>L'accueil s'ouvre sur un ciel animé qui suit les heures de prière de votre
-ville, avec la prochaine prière toujours en vue. En plein écran, rejoignez la
-récitation mondiale : le même verset, au même moment, pour tous les lecteurs
-d'Illiyun, avec des boutons de tasbīḥ pour votre dhikr.</p>
-
-<h2>Chercher et garder le fil</h2>
-<p>Recherche d'un passage, d'un verset ou d'un mot, même tapé sans voyelles.
-Reprise de la lecture là où vous vous êtes arrêté, signets en couleur, notes
-personnelles sur les versets, mot du jour, et partage d'un verset en image.
-Aucun compte n'est nécessaire.</p>
-
-<svg class="star" viewBox="0 0 28 28" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.4" d="M7 7h14v14H7zM14 4.1 23.9 14 14 23.9 4.1 14z"/></svg>
-
-<h2>Gratuit, sans publicité</h2>
-<p>Illiyun n'a ni publicité, ni fonction payante, ni mesure d'audience. Si
-vous souhaitez participer à ses frais, la page <a href="donate.html">Soutenir</a>
-explique comment.</p>
-
+<p class="declaration">Une application pour lire, écouter, mémoriser et comprendre le Coran, en Hafs et en Warsh.</p>
+<section class="heure" id="lire" data-moment="fajr">
+<div class="passage"><div class="nom-priere">
+<p class="priere">Fajr</p>
+<p class="horaire"></p>
+</div></div>
+<div class="scene">
+<div class="propos">
+<h2>Lire la page telle qu'elle est imprimée</h2>
+<p>Le mushaf de Médine en Hafs, le mushaf Warsh au pointage maghrébin : 604 pages, chaque mot à sa place. Un toucher ouvre le sens du mot, un appui long ouvre le verset, son tafsir et sa traduction.</p>
+</div>
+<div class="demo" data-demo="lire"></div>
+</div>
+</section>
+<section class="heure" id="ecouter" data-moment="day">
+<div class="passage"><div class="nom-priere">
+<p class="priere">Dhuhr</p>
+<p class="horaire"></p>
+</div></div>
+<div class="scene">
+<div class="propos">
+<h2>Écouter, et suivre chaque mot</h2>
+<p>De grands récitateurs en Hafs et en Warsh, dont Omar Al-⁠Qazabri. Le texte s'allume avec la voix. Répétez un passage pour l'apprendre, réglez la vitesse, programmez l'arrêt, téléchargez pour écouter sans connexion.</p>
+</div>
+<div class="demo" data-demo="ecouter"></div>
+</div>
+</section>
+<section class="heure" id="memoriser" data-moment="asr">
+<div class="passage"><div class="nom-priere">
+<p class="priere">Asr</p>
+<p class="horaire"></p>
+</div></div>
+<div class="scene">
+<div class="propos">
+<h2>Mémoriser, mot après mot</h2>
+<p>La sourate se cache et vous la retrouvez de mémoire. Ce que vous savez passe au vert, et l'anneau se remplit jusqu'à l'or. Vous pouvez aussi réciter à voix haute : le texte se dévoile à mesure que vous récitez.</p>
+</div>
+<div class="demo" data-demo="memoriser"></div>
+</div>
+</section>
+<section class="heure" id="comprendre" data-moment="maghrib">
+<div class="passage"><div class="nom-priere">
+<p class="priere">Maghrib</p>
+<p class="horaire"></p>
+</div></div>
+<div class="scene">
+<div class="propos">
+<h2>Comprendre d'où vient un mot</h2>
+<p>En arabe, trois lettres suffisent à fonder une famille. Illiyun relie chaque mot du Coran à sa racine et aux mots qui en sont nés, avec leur sens dans le Lexique, puis la traduction et les tafsirs du verset.</p>
+</div>
+<div class="demo" data-demo="comprendre"></div>
+</div>
+</section>
+<section class="heure" id="ensemble" data-moment="night">
+<div class="passage"><div class="nom-priere">
+<p class="priere">Isha</p>
+<p class="horaire"></p>
+</div></div>
+<div class="scene">
+<div class="propos">
+<h2>Réciter ensemble, au même instant</h2>
+<p>Le ciel de l'accueil suit les heures de prière de votre ville. Touchez-le : le Coran entier y passe en vingt-quatre heures, et tous les lecteurs du monde voient le même verset à la même seconde.</p>
+</div>
+<div class="demo" data-demo="ensemble"></div>
+</div>
+</section>
+<div class="aube" data-moment="fajr"></div>
+<div class="sol">
+<section class="origine">
+<p class="verset" lang="ar" dir="rtl"><span class="v">كـَلَّآ إِنَّ كِتَٰبَ ٱلۡأَبۡرَارِ لَفِي <span class="fin">عِلِّيِّينَ <span class="rosace">١٨</span></span></span> <span class="v">وَمَآ أَدۡرَىٰكَ مَا <span class="fin">عِلِّيُّونَ <span class="rosace">١٩</span></span></span></p>
+<p class="sens-verset">« Mais non ! Le livre des bons sera dans le ʿIlliyyin. Et qui te dira ce qu'est le ʿIlliyyun ? »</p>
+<p class="reference">Sourate al-Mutaffifin, versets 18 et 19</p>
+</section>
+<section class="promesse">
+<h2><span>Sans publicité,</span> <span>sans compte,</span> <span>sans pistage</span></h2>
+<p>Vos signets, vos notes et vos progrès restent sur votre téléphone. Le détail est dans la page <a href="privacy.html">Confidentialité</a>.</p>
+<ul class="aussi">
+<li>Couleurs du tajwid en Hafs, clair ou sombre, mode daltonien, zoom à deux doigts</li>
+<li>Recherche dans tout le Coran, par mot ou par racine, même sans connexion</li>
+<li>Versets semblables (mutashabihat), avec leurs différences en couleur</li>
+<li>Signets, notes personnelles, reprise là où vous vous êtes arrêté</li>
+<li>Mot du jour, et partage d'un verset en image</li>
+<li>Interface en français, arabe, anglais, espagnol et italien</li>
+</ul>
+</section>
+<section class="installer">
+<div>
+<h2>Installer Illiyun</h2>
+<p>Gratuit, sur iPhone. Bientôt sur Google Play.</p>
+<p class="boutons"><a class="bouton" href="https://apps.apple.com/app/id6835255492">Télécharger dans l'App Store</a></p>
+<p>Une question, une erreur dans le texte ? Écrivez à <a href="mailto:contact@illiyun.app">contact@illiyun.app</a>. Pour participer aux frais de l'application, voyez la page <a href="donate.html">Soutenir</a>.</p>
+</div>
+<figure><img src="../assets/qr-app-store.svg" alt="" width="176" height="176" loading="lazy"><figcaption>À scanner avec l'iPhone</figcaption></figure>
+</section>
 </div>
 </main>
-<footer>
-<div class="wrap">
-<nav aria-label="Contact">
+<script type="application/json" id="donnees">{"villes":{"Africa/Algiers":"Alger","Africa/Cairo":"Le Caire","Africa/Tripoli":"Tripoli","Asia/Beirut":"Beyrouth","Asia/Damascus":"Damas","Asia/Dubai":"Dubaï","Asia/Jerusalem":"Jérusalem","Asia/Riyadh":"Djeddah","Asia/Kuwait":"Koweït","Europe/Brussels":"Bruxelles","Europe/London":"Londres","Europe/Rome":"Rome","Europe/Vienna":"Vienne","Europe/Zurich":"Zurich","America/New_York":"New York","America/Toronto":"Toronto","America/Montreal":"Montréal","Africa/El_Aaiun":"Laâyoune","Europe/Lisbon":"Lisbonne"},"lire":{"riwaya":"Riwaya","riwayat":{"hafs":"Hafs","warsh":"Warsh"},"theme":"Thème","mots":{"1:1:1":["Au nom","س م و"],"1:1:2":["d'Allah","أ ل ه"],"1:1:3":["le Tout Miséricordieux","ر ح م"],"1:1:4":["le Très Miséricordieux","ر ح م"],"1:2:1":["La louange","ح م د"],"1:2:2":["est à Allah","أ ل ه"],"1:2:3":["Seigneur","ر ب ب"],"1:2:4":["des mondes","ع ل م"],"1:3:1":["le Tout Miséricordieux","ر ح م"],"1:3:2":["le Très Miséricordieux","ر ح م"],"1:4:1":["Maître","م ل ك"],"1:4:2":["du Jour","ي و م"],"1:4:3":["de la Rétribution","د ي ن"],"1:5:1":["C'est Toi seul","","pronom"],"1:5:2":["que nous adorons","ع ب د"],"1:5:3":["et c'est Toi seul","","pronom"],"1:5:4":["dont nous implorons l'aide","ع و ن"],"1:6:1":["Guide-nous","ه د ي"],"1:6:2":["sur le chemin","ص ر ط"],"1:6:3":["droit","ق و م"],"1:7:1":["le chemin","ص ر ط"],"1:7:2":["de ceux","","relatif"],"1:7:3":["que Tu as comblés de bienfaits","ن ع م"],"1:7:4":["(sur eux)","","preposition"],"1:7:5":["non pas","غ ي ر"],"1:7:6":["de ceux qui ont encouru la colère","غ ض ب"],"1:7:7":["(contre eux)","","preposition"],"1:7:8":["ni","","negation"],"1:7:9":["des égarés","ض ل ل"]},"motsWarsh":{"1:4:1":["Roi","م ل ك"]},"racines":{"س م و":"Être haut, s'élever. De là le ciel, et le nom, qui fait connaître.","أ ل ه":"Adorer, servir. De là « ilāh », ce qui est adoré.","ر ح م":"La miséricorde : tendresse et bienfait envers autrui.","ح م د":"Louer, dire du bien ; le contraire du blâme.","ر ب ب":"Mener une chose pas à pas jusqu'à son achèvement ; de là, la maîtrise et l'autorité.","ع ل م":"Connaître une chose en vérité ; aussi, la marque qui la fait reconnaître.","م ل ك":"Posséder une chose et en disposer ; la souveraineté.","ي و م":"Le jour, un temps ; le plus souvent, du lever au coucher du soleil.","د ي ن":"Obéissance et soumission ; de là, la rétribution et le jugement.","ع ب د":"Humilité et obéissance ; de là, l'adoration.","ع و ن":"L'aide et le soutien ; de là, demander de l'aide et s'entraider.","ه د ي":"Montrer le chemin avec douceur, guider ; de là aussi, le cadeau.","ص ر ط":"Le chemin, la route.","ق و م":"Se tenir debout, être ferme et droit.","ن ع م":"Une vie douce et aisée ; faire du bien à autrui.","غ ي ر":"L'idée d'« autre » et de « différent ».","غ ض ب":"La colère, le contraire de la satisfaction.","ض ل ل":"S'écarter du bon chemin, se perdre."},"outils":{"pronom":"Pronom, sans racine.","relatif":"Pronom relatif, sans racine.","preposition":"Préposition, sans racine.","negation":"Négation, sans racine."}},"ecouter":{"recitateurs":"Récitateurs","noms":{"alafasy":"Mishary Alafasy","husary":"Mahmoud Khalil Al-⁠Husary","qazabri":"Omar Al-⁠Qazabri"},"riwayat":{"hafs":"Hafs","warsh":"Warsh"},"compte":"Ad-Duha, verset {n} sur {total}","note":"Ici sans le son : les mots suivent le rythme réel de chaque récitateur."},"memoriser":{"sourate":"Al-Kawthar","suivant":"Mot suivant","tout":"Mémorisé","effacer":"Effacer","cache":"Mot caché","note":"Al-Kawthar, la plus courte des sourates. À vous : dévoilez la suite. Touchez un mot dévoilé pour le marquer difficile."},"comprendre":{"racines":"Racines","noms":{"ع ل و":"Élévation","ر ح م":"Miséricorde","ن و ر":"Lumière"},"sens":{"ع ل و":["Être haut, s'élever, en lieu ou en rang.","Un rang et un lieu élevés. C'est de ce mot que vient le nom Illiyun.","Le Très Haut, nom divin ; haut en rang.","Le plus haut, le plus noble.","Être exalté, bien au-dessus de tout défaut.","Hauteur, élévation ; aussi, l'arrogance.","Élevée, haute.","« Viens ! » À l'origine, un appel vers un lieu élevé."],"ر ح م":["La miséricorde : tendresse et bienfait envers autrui.","La tendresse qui pousse à faire du bien.","Celui dont la miséricorde embrasse toute chose. Ne se dit que de Dieu.","Très miséricordieux.","Les matrices, où se forme l'enfant ; puis les liens de parenté.","Avoir pitié de quelqu'un, lui faire miséricorde.","Le plus miséricordieux.","La compassion."],"ن و ر":["La lumière qui rend visible, et le feu qui brûle.","La lumière : une clarté répandue qui aide à voir.","Le feu, une flamme visible.","Qui éclaire, qui donne de la lumière."]},"fois":{"one":"Une seule fois dans le Coran","other":"{n} fois dans le Coran"}},"ensemble":{"tasbih":"Tasbih","note":"Touchez un dhikr : il monte dans le ciel. Touchez-le encore, il grandit."}}</script>
+<footer class="pied">
+<nav aria-label="Illiyun">
 <ul>
 <li><a href="privacy.html">Confidentialité</a></li>
 <li><a href="delete-account.html">Supprimer un compte</a></li>
 <li><a href="donate.html">Soutenir</a></li>
-<li><a href="mailto:contact@illiyun.app">Contact</a></li>
+<li><a href="mailto:contact@illiyun.app">Contact</a></li><li><button type="button" class="pause" hidden data-reprise="Reprendre les animations">Arrêter les animations</button></li>
 </ul>
 </nav>
-<p class="credits">Texte du Coran et polices : Complexe du Roi Fahd (KFGQPC), Quran Foundation. Tafsirs et traductions : QuranEnc, Quran.com, QUL. Dictionnaires : al-Mufradāt (OpenITI), Lane's Lexicon. Récitations : EveryAyah, MP3Quran.</p>
-</div>
+<p class="credits">Texte du Coran et polices : Complexe du Roi Fahd (KFGQPC), Quran Foundation. Tafsirs et traductions : QuranEnc, Quran.com, QUL. Dictionnaires : al-Mufradāt (OpenITI), Lane's Lexicon. Récitations : EveryAyah, MP3Quran. Minutage des mots : quran-align, Collin Fair (CC BY 4.0). Heures de prière : adhan-js (MIT).</p>
 </footer>
-<script src="../assets/flow.js" defer></script>
 </body>
 </html>
